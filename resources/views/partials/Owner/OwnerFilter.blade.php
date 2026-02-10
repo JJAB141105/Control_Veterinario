@@ -8,7 +8,25 @@
         <div class="relative">
             <input type="text" id="search" placeholder="Nombre del dueño..."
                 class="w-full rounded-lg border border-gray-300 pl-4 pr-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                wire:model.live.debounce.300ms="search" autocomplete="off">
+                wire:model.live.debounce.300ms="search" autocomplete="off"> 
+        <script>
+            (function(){
+                const script = document.currentScript;
+                const root = script ? script.parentElement : document;
+                const input = root.querySelector('input[id="search"]');
+                if (!input) return;
+
+                // Permitimos letras latinas (incluye acentos), números, espacios, guion y apóstrofe
+                const sanitize = (value) => value.replace(/[^A-Za-z0-9\u00C0-\u024F \-']/g, '');
+
+                input.addEventListener('input', (e) => {
+                    const sanitized = sanitize(e.target.value);
+                    if (sanitized !== e.target.value) {
+                        e.target.value = sanitized;
+                    }
+                });
+            })();
+        </script>
         </div>
     </div>
 

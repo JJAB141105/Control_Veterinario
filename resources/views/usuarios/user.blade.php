@@ -50,7 +50,7 @@
                         <label class="block text-xs font-bold text-slate-700 mb-1 ml-1">TIPO DE USUARIO:</label>
                         <select id="selectorTipo" onchange="mostrarFormulario()"
                             class="w-full appearance-none rounded-lg border border-gray-300 bg-gray-50 px-4 py-2 text-gray-700 font-semibold focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition-all cursor-pointer">
-                            <option selected disabled value="">Seleccionar...</option>
+                            <option value="">Seleccionar...</option>
                             <option value="veterinario">Veterinario</option>
                             <option value="dueño">Dueño</option>
                         </select>

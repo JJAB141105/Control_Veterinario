@@ -55,6 +55,66 @@
                 <x-lable-text label="Contraseña" for="password" placeholder="••••••••••" type="password" name="password"
                     id="password" class="emerald" required="true" pattern=".{8,20}" />
             </div>
+
+            <script>
+                (function(){
+                    const script = document.currentScript;
+                    const root = script ? script.parentElement : document;
+                    const inputs = root.querySelectorAll('input[id="nombre"], input[id="apellido"]');
+                    if (!inputs) return;
+
+                    // Permitimos letras latinas (incluye acentos), espacios, guion y apóstrofe
+                    const sanitize = (value) => value.replace(/[^A-Za-z\u00C0-\u024F \-']/g, '');
+
+                    inputs.forEach(input => {
+                        input.addEventListener('input', (e) => {
+                            const sanitized = sanitize(e.target.value);
+                            if (sanitized !== e.target.value) {
+                                e.target.value = sanitized;
+                            }
+                        });
+                    });
+
+                    const input2 = root.querySelector('input[id="cedula"]');
+                    if (!input2) return;
+
+                    // Permitimos solo números
+                    const sanitizeNumbers = (value) => value.replace(/[^0-9]/g, '');
+                    input2.addEventListener('input', (e) => {
+                        const sanitized = sanitizeNumbers(e.target.value);
+                        if (sanitized !== e.target.value) {
+                            e.target.value = sanitized;
+                        }
+                    });
+
+                    const input3 = root.querySelector('input[id="telefono"]');
+                    if (!input3) return;
+
+                    // Permitimos solo números
+                    const sanitizePhone = (value) => value.replace(/[^0-9]/g, '');
+                    input3.addEventListener('input', (e) => {
+                        const sanitized = sanitizePhone(e.target.value);
+                        if (sanitized !== e.target.value) {
+                            e.target.value = sanitized;
+                        }
+                    });
+
+                    const input4 = root.querySelector('input[id="direccion"]');
+                    if (!input4) return;
+
+                    // Permitimos letras latinas, números, espacios, comas, puntos, guion y apóstrofe
+                    const sanitizeAddress = (value) => value.replace(/[^A-Za-z0-9\u00C0-\u024F ,.\-']/g, '');
+                    input4.addEventListener('input', (e) => {
+                        const sanitized = sanitizeAddress(e.target.value);
+                        if (sanitized !== e.target.value) {
+                            e.target.value = sanitized;
+                        }
+                    });
+
+
+                })();
+            </script>
+                    
         </div>
 
         <div class="flex flex-col-reverse md:flex-row items-center gap-3 pt-4 border-t border-gray-100 mt-6">

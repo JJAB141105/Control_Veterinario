@@ -27,7 +27,9 @@ new class extends Component {
                     ->orWhere('telefono', 'like', '%' . $this->search . '%')
                     ->orWhere('correo', 'like', '%' . $this->search . '%')
                     ->orWhere('colegiatura', 'like', '%' . $this->search . '%')
-                    ->orWhere('especialidad', 'like', '%' . $this->search . '%');
+                    ->orWhereHas('specialty', function (Builder $query) {
+                        $query->where('nombre', 'like', '%' . $this->search . '%');
+                    });
             })
             ->paginate(4);
 
@@ -88,7 +90,7 @@ new class extends Component {
                                 <span class="text-xs text-gray-500">{{ $item1->MPPS }}</span>
                             </td>
                             <td class="px-4 text-gray-700 whitespace-nowrap hidden md:table-cell">
-                                {{ $item1->especialidad }}
+                                {{ $item1->specialty->nombre ?? 'Sin especialidad' }}
                             </td>
                             <td class="px-4">
                                 <div class="flex md:flex-row flex-col justify-center md:scale-100 scale-120">

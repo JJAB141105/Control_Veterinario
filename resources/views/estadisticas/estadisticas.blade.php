@@ -74,6 +74,28 @@
                 maintainAspectRatio: true,
                 aspectRatio: 3,
 
+                elements: {
+                    bar: {
+                        borderWidth: 2,
+                        borderRadius: 6,
+                        hoverBorderWidth: 0.5,
+                        hoverBorderColor: 'rgba(0, 0, 0, 0.8)'
+                    }
+                },
+
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: {
+                                size: 14,
+                            },
+                            usePointStyle: true,
+                            pointStyle: 'rectRounded',
+                            padding: 20
+                        }
+                    },
+                },
+
                 onHover: (event, chartElement) => {
                     event.native.target.style.cursor = chartElement[0] ? 'pointer' : 'default';
                 },
@@ -137,7 +159,7 @@
                     labels: pieLabels,
                     datasets: [{
                         label: 'Citas por Especie',
-                        data: pieData,
+                        data: pieData,  
                         backgroundColor: [
                             'rgba(255, 99, 132, 0.6)',
                             'rgba(54, 162, 235, 0.6)',
@@ -149,12 +171,22 @@
                         borderWidth: 2
                     }]
                 },
+
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
                         legend: {
-                            position: 'bottom'
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                pointStyle: 'rectRounded',
+                                
+                                font: {
+                                    size: 14,
+                                }
+                            }
                         }
                     }
                 }

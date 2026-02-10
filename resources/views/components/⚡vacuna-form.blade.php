@@ -54,6 +54,25 @@ new class extends Component {
                     class="w-full rounded-lg border border-gray-300 pl-4 pr-4 py-2.5 text-gray-700 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all"
                     required oninvalid="this.setCustomValidity('Ingrese un valor valido')"
                     oninput="this.setCustomValidity('')" autocomplete="off">
+
+                <script>
+                    (function(){
+                        const input = document.getElementById('nombre');
+                        if (!input) return;
+
+                        // Permitimos letras Unicode, números, espacios, guion y apóstrofe
+                        const sanitize = (value) => value.replace(/[^\p{L}\p{N} \-']/gu, '');
+
+                        input.addEventListener('input', (e) => {
+                            const sanitized = sanitize(e.target.value);
+                            if (sanitized !== e.target.value) {
+                                e.target.value = sanitized;
+                                // Disparar evento input para que Livewire actualice el modelo
+                                e.target.dispatchEvent(new Event('input', { bubbles: true }));
+                            }
+                        });
+                    })();
+                </script>
             </div>
 
             <div class="flex flex-col gap-2 w-full">
@@ -81,8 +100,29 @@ new class extends Component {
                     Vencimiento</label>
                 <input type="date" wire:model="fecha" id="fecha" placeholder="Fecha de vencimiento"
                     class="w-full rounded-lg border border-gray-300 pl-4 pr-4 py-2.5 text-gray-700 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all"
-                    required oninvalid="this.setCustomValidity('Ingrese un valor valido')"
+                    required oninvalid="this.setCustomValidity('Seleccione una fecha posterior a hoy')"
                     oninput="this.setCustomValidity('')" autocomplete="off">
+
+                <script>
+                
+                    // LEERME //
+
+                    // Realmente no me gusta la logica de este script, si tienes otra idea la aplicas
+
+                    (function(){
+                        const input = document.getElementById('fecha');
+                        if (!input) return;
+
+                        input.addEventListener('input', (e) => {
+                            const today = new Date().toISOString().split('T')[0];
+                            if (e.target.value <= today) {
+                                e.target.setCustomValidity('Seleccione una fecha posterior a hoy');
+                            } else {
+                                e.target.setCustomValidity('');
+                            }
+                        });
+                    })();
+                </script>
             </div>
 
             <x-btn-simple type="violet">Registrar</x-btn-simple>

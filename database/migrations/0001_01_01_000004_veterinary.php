@@ -19,7 +19,9 @@ return new class extends Migration
             $table->string('password');
             $table->string('colegiatura')->unique();
             $table->string('MPPS')->unique();
-            $table->string('especialidad');
+            $table->foreignId('especialidad_id')
+                ->constrained('specialties')
+                ->onDelete('cascade');
             $table->timestamps();
         });
     }

@@ -12,6 +12,23 @@
         </div>
     </div>
 
+    <script>
+        (function(){
+            const input = document.getElementById('search');
+            if (!input) return;
+
+            // Permitimos letras Unicode, números, espacios, guion y apóstrofe
+            const sanitize = (value) => value.replace(/[^\p{L}\p{N} \-']/gu, '');
+
+            input.addEventListener('input', (e) => {
+                const sanitized = sanitize(e.target.value);
+                if (sanitized !== e.target.value) {
+                    e.target.value = sanitized;
+                }
+            });
+        })();
+    </script>
+
     @if ($search)
         <div class="w-full md:w-auto">
             <button wire:click="limpiarFiltros" type="button"

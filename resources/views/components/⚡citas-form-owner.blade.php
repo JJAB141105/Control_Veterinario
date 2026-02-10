@@ -93,7 +93,7 @@ new class extends Component {
                         <option value="">Selecciona un especialista...</option>
                         @foreach ($veterinarios as $veterinario)
                             <option value="{{ $veterinario->id }}">
-                                {{ $veterinario->nombre . ' ' . $veterinario->apellido . ' | ' . $veterinario->especialidad }}
+                                {{ $veterinario->nombre . ' ' . $veterinario->apellido . ' | ' . $veterinario->specialty->nombre }}
                             </option>
                         @endforeach
                     </select>

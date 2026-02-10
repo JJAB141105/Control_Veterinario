@@ -96,6 +96,32 @@
                         <textarea name="descripcion" id="descripcion" required rows="4" placeholder="Detalles del tratamiento y dosis..."
                             class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-red-400 focus:ring-2 focus:ring-red-100 outline-none transition-all"></textarea>
                     </div>
+
+                    <script>
+                        (function(){
+                            const input = document.getElementById('descripcion');
+                            const input2 = document.getElementById('enfermedad');
+                            if (!input || !input2) return;
+
+                            // Permitimos letras Unicode, números, espacios, guion y apóstrofe
+                            const sanitize = (value) => value.replace(/[^\p{L}\p{N} \-']/gu, '');
+
+                            input.addEventListener('input', (e) => {
+                                const sanitized = sanitize(e.target.value);
+                                if (sanitized !== e.target.value) {
+                                    e.target.value = sanitized;
+                                }
+                            });
+
+                            input2.addEventListener('input', (e) => {
+                                const sanitized = sanitize(e.target.value);
+                                if (sanitized !== e.target.value) {
+                                    e.target.value = sanitized;
+                                }
+                            });
+
+                        })();
+                    </script>
                 </div>
                 <div>
                     <x-mensaje-instruc color="red"
