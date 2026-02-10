@@ -1,0 +1,102 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Veterinary;
+use App\Models\Owner;
+use App\Models\Cita;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\VeterinaryExport;
+
+class AdminVeterinary extends Controller
+{
+
+    public function editVeterinary($veterinary)
+    {
+        $veterinary = Veterinary::find($veterinary);
+        return view('usuarios.Vet.editveterinary', compact('veterinary'));
+    }
+    public function moreVeterinary($veterinary)
+    {
+        $veterinary = Veterinary::find($veterinary);
+        $citas = Cita::where('id_veterinary', $veterinary->id)->get();
+        return view('usuarios.Vet.VetMore', compact('veterinary', 'citas'));
+    }
+    public function updateVeterinary(Request $request, $veterinary)
+    {
+        $veterinary = Veterinary::find($veterinary);
+        $vetExists = Veterinary::where('id', '!=', $veterinary->id)
+            ->where(function ($query) use ($request) {
+                $query->where('cedula', $request->cedula)
+                    ->orWhere('correo', $request->correo)
+                    ->orWhere('MPPS', $request->MPPS)
+                    ->orWhere('colegiatura', $request->colegiatura);
+            })->first();
+
+        $ownerExists = Owner::where('cedula', $request->cedula)
+            ->orWhere('correo', $request->correo)
+            ->first();
+
+        if ($vetExists || $ownerExists) {
+            return redirect()->route('error');
+        }
+        $veterinary->nombre = $request->nombre;
+        $veterinary->apellido = $request->apellido;
+        $veterinary->cedula = $request->cedula;
+        $veterinary->telefono = $request->telefono;
+        $veterinary->correo = $request->correo;
+        $veterinary->direccion = $request->direccion;
+        $veterinary->colegiatura = $request->colegiatura;
+        $veterinary->MPPS = $request->MPPS;
+        $veterinary->especialidad = $request->especialidad;
+        $veterinary->save();
+        return redirect()->route('user');
+    }
+    public function deleteVeterinary($veterinary)
+    {
+        $veterinary = Veterinary::find($veterinary);
+        $veterinary->delete();
+        return redirect()->route('user');
+    }
+    public function createVeterinary(Request $request)
+    {
+        $veterinary = new Veterinary();
+        $vetExists = Veterinary::where('cedula', $request->cedula)
+            ->orWhere('correo', $request->correo)
+            ->orWhere('MPPS', $request->MPPS)
+            ->orWhere('colegiatura', $request->colegiatura)
+            ->first();
+
+        $ownerExists = Owner::where('cedula', $request->cedula)
+            ->orWhere('correo', $request->correo)
+            ->first();
+
+        if ($vetExists || $ownerExists) {
+            return redirect()->route('error');
+        }
+        $veterinary->nombre = $request->nombre;
+        $veterinary->apellido = $request->apellido;
+        $veterinary->cedula = $request->cedula;
+        $veterinary->telefono = $request->telefono;
+        $veterinary->correo = $request->correo;
+        $veterinary->direccion = $request->direccion;
+        $veterinary->password = $request->password;
+        $veterinary->colegiatura = $request->colegiatura;
+        $veterinary->MPPS = $request->MPPS;
+        $veterinary->especialidad = $request->especialidad;
+        $veterinary->save();
+        return redirect()->route('user');
+    }
+    public function exportarExcelVeterinary()
+    {
+        return Excel::download(new VeterinaryExport, 'veterinary.xlsx');
+    }
+    public function exportarPdfVeterinary()
+    {
+        $veterinary = Veterinary::all();
+        $pdf = Pdf::loadView('PDF.PDFVeterinary', compact('veterinary'));
+        return $pdf->download('personal-veterinary.pdf');
+    }
+}
