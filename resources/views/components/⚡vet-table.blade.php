@@ -11,6 +11,8 @@ new class extends Component {
 
     protected $paginationTheme = 'tailwind';
     public $search = '';
+    public $colegiaturaF = '';
+    public $specialtyF = '';
     public function updatedSearch()
     {
         $this->resetPage();
@@ -25,11 +27,13 @@ new class extends Component {
                     ->orWhere('apellido', 'like', '%' . $this->search . '%')
                     ->orWhere('cedula', 'like', '%' . $this->search . '%')
                     ->orWhere('telefono', 'like', '%' . $this->search . '%')
-                    ->orWhere('correo', 'like', '%' . $this->search . '%')
-                    ->orWhere('colegiatura', 'like', '%' . $this->search . '%')
-                    ->orWhereHas('specialty', function (Builder $query) {
-                        $query->where('nombre', 'like', '%' . $this->search . '%');
-                    });
+                    ->orWhere('correo', 'like', '%' . $this->search . '%');
+            })
+            ->when($this->colegiaturaF, function ($query) {
+                $query->where('id_tuition', $this->colegiaturaF);
+            })
+            ->when($this->specialtyF, function ($query) {
+                $query->where('especialidad_id', $this->specialtyF);
             })
             ->paginate(4);
 
@@ -40,7 +44,7 @@ new class extends Component {
 
     public function limpiarFiltros()
     {
-        $this->reset(['search']);
+        $this->reset(['search', 'colegiaturaF', 'specialtyF']);
         $this->resetPage();
     }
 };
@@ -63,7 +67,7 @@ new class extends Component {
                         <th class="py-4 px-4 font-semibold whitespace-nowrap">Nombre y Apellido</th>
                         <th class="py-4 px-4 font-semibold whitespace-nowrap hidden md:table-cell">Contacto</th>
                         <th class="py-4 px-4 font-semibold whitespace-nowrap">Cédula</th>
-                        <th class="py-4 px-4 font-semibold whitespace-nowrap hidden md:table-cell">Colegiatura</th>
+                        <th class="py-4 px-4 font-semibold whitespace-nowrap hidden md:table-cell">Colegio</th>
                         <th class="py-4 px-4 font-semibold whitespace-nowrap hidden md:table-cell">Especialidad</th>
                         <th class="py-4 px-4 font-semibold whitespace-nowrap">Acciones</th>
                     </tr>
@@ -74,23 +78,25 @@ new class extends Component {
                             <td class="px-4 text-gray-700 whitespace-nowrap">
                                 {{ $item1->nombre }} {{ $item1->apellido }}
                             </td>
-                            <td
-                                class="px-4 text-gray-700 whitespace-nowrap flex flex-col gap-2 justify-center h-full hidden md:table-cell">
-                                <div class="flex items-center gap-2 justify-center">
-                                    <x-svg color="black" type="phone" /> {{ $item1->telefono }}
-                                </div>
-                                <div class="flex items-center gap-2 justify-center">
-                                    <x-svg color="black" type="mail" /> {{ $item1->correo }}
+                            <td class="px-4 text-gray-700 whitespace-nowrap hidden md:table-cell">
+                                <div class="flex flex-col gap-2 justify-center h-full">
+                                    <div class="flex items-center gap-2 justify-center">
+                                        <x-svg color="black" type="phone" /> {{ $item1->telefono }}
+                                    </div>
+                                    <div class="flex items-center gap-2 justify-center">
+                                        <x-svg color="black" type="mail" /> {{ $item1->correo }}
+                                    </div>
                                 </div>
                             </td>
                             <td class="px-4 text-gray-700 whitespace-nowrap">{{ $item1->cedula }}</td>
-                            <td
-                                class="px-4 text-gray-700 whitespace-nowrap font-medium text-sky-600 flex flex-col gap-1 justify-center hidden md:table-cell">
-                                <span>{{ $item1->colegiatura }}</span>
-                                <span class="text-xs text-gray-500">{{ $item1->MPPS }}</span>
+                            <td class="px-4 whitespace-nowrap font-medium text-sky-600 hidden md:table-cell">
+                                <div class="flex flex-col gap-1 justify-center">
+                                    <span>{{ $item1->tuition->name }}</span>
+                                    <span class="text-xs text-gray-500">{{ $item1->MPPS }}</span>
+                                </div>
                             </td>
-                            <td class="px-4 text-gray-700 whitespace-nowrap hidden md:table-cell">
-                                {{ $item1->specialty->nombre ?? 'Sin especialidad' }}
+                            <td class="px-4 text-sky-700 font-bold whitespace-nowrap hidden md:table-cell">
+                                {{ $item1->specialty->name }}
                             </td>
                             <td class="px-4">
                                 <div class="flex md:flex-row flex-col justify-center md:scale-100 scale-120">

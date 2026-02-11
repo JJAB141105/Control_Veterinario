@@ -150,7 +150,8 @@
                     </td>
 
                     <td style="text-align: center;">
-                        <div><span style="color:#666; font-size: 8px;">Col:</span> <b>{{ $vet->colegiatura }}</b></div>
+                        <div><span style="color:#666; font-size: 8px;">Col:</span> <b>{{ $vet->tuition->name }}</b>
+                        </div>
                         <div><span style="color:#666; font-size: 8px;">MPPS:</span> {{ $vet->MPPS }}</div>
                     </td>
 

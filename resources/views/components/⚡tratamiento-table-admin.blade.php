@@ -3,6 +3,7 @@
 use Livewire\Component;
 use App\Models\Tratamiento;
 use Livewire\WithPagination;
+use Livewire\Attributes\On;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
@@ -17,35 +18,55 @@ new class extends Component {
     {
         $this->resetPage();
     }
+    #[On('tratamiento-creado')]
+    public function refreshTable()
+    {
+        $this->resetPage();
+    }
+
+    #[On('delete-tratamiento')]
+    public function delete($id)
+    {
+        $tratamiento = Tratamiento::find($id);
+        if ($tratamiento) {
+            $tratamiento->delete();
+            $this->dispatch('tratamiento-deleted');
+        }
+    }
 
     public function with()
     {
         $tratamientos = Tratamiento::query()
+            ->select('tratamientos.*')
+
             ->when($this->search, function ($query) {
                 $query
                     ->join('citas', 'tratamientos.id_cita', '=', 'citas.id')
                     ->join('pets', 'citas.id_pet', '=', 'pets.id')
                     ->join('owner', 'citas.id_owner', '=', 'owner.id')
-                    ->where('pets.nombre', 'like', '%' . $this->search . '%')
-                    ->orWhere('citas.id', 'like', '%' . $this->search . '%')
-                    ->orWhere('owner.nombre', 'like', '%' . $this->search . '%');
+                    ->where(function ($subQuery) {
+                        $subQuery
+                            ->where('pets.nombre', 'like', '%' . $this->search . '%')
+                            ->orWhere('citas.id', 'like', '%' . $this->search . '%') // Especificamos tabla citas
+                            ->orWhere('owner.nombre', 'like', '%' . $this->search . '%');
+                    });
             })
             ->when($this->estado, function ($query) {
                 if ($this->estado == 'Finalizado') {
-                    $query->where('estado', 'Finalizado');
+                    $query->where('tratamientos.estado', 'Finalizado');
                 } else {
-                    $query->where('estado', 'En Proceso');
+                    $query->where('tratamientos.estado', 'En Proceso');
                 }
             })
             ->when($this->otrosfiltros, function ($query) {
                 if ($this->otrosfiltros == 'Marecientes') {
-                    $query->orderBy('fecha_inicio', 'desc');
+                    $query->orderBy('tratamientos.fecha_inicio', 'desc');
                 } elseif ($this->otrosfiltros == 'Merecientes') {
-                    $query->orderBy('fecha_inicio', 'asc');
+                    $query->orderBy('tratamientos.fecha_inicio', 'asc');
                 } elseif ($this->otrosfiltros == 'CVacuna') {
-                    $query->where('vacuna_id', '!=', null);
+                    $query->whereNotNull('tratamientos.vacuna_id');
                 } elseif ($this->otrosfiltros == 'SVacuna') {
-                    $query->where('vacuna_id', null);
+                    $query->whereNull('tratamientos.vacuna_id');
                 }
             })
             ->paginate(6);
@@ -100,11 +121,12 @@ new class extends Component {
                             </td>
                             <td class="py-4 px-4 text-gray-700 italic">"{{ Str::limit($t->descripcion, 20) }}"</td>
                             <td class="py-4 px-4 text-xs hidden md:table-cell">
-                                <span
-                                    class="bg-white-50 text-red-700 px-2 py-1 rounded border border-white-100 font-medium">
-                                    {{ \Carbon\Carbon::parse($t->fecha_inicio)->format('d/m/Y') }} -
-                                    {{ \Carbon\Carbon::parse($t->fecha_fin)->format('d/m/Y') }}
-                                </span>
+                                <div class="flex flex-col">
+                                    <span class="text-gray-800 text-sm">
+                                        {{ \Carbon\Carbon::parse($t->fecha_inicio)->format('d/m/Y') }} -
+                                        {{ \Carbon\Carbon::parse($t->fecha_fin)->format('d/m/Y') }}
+                                    </span>
+                                </div>
                             </td>
                             <td class="py-4 px-4">
                                 @if ($t->estado == 'Finalizado')
@@ -128,7 +150,14 @@ new class extends Component {
                                 @else
                                     <x-btn-edti-delt :edit-route="route('admin.tratamientos.edit', $t->id)" />
                                 @endif
-                                <x-btn-edti-delt :delete-route="route('admin.tratamientos.destroy', $t->id)" />
+                                <button type="button" onclick="confirmDelete('{{ $t->id }}')"
+                                    class="text-gray-500 hover:text-red-600 hover:bg-red-50 p-2 rounded-full transition">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                        </path>
+                                    </svg>
+                                </button>
                             </td>
                         </tr>
                     @endforeach

@@ -7,8 +7,11 @@ use App\Models\Pet;
 use App\Models\cita;
 use App\Models\Owner;
 use App\Models\Veterinary;
+use App\Mail\BienvenidaOwner;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Validator;
 
 class AdminOwner extends Controller
 {
@@ -39,8 +42,19 @@ class AdminOwner extends Controller
             ->orWhere('correo', $request->correo)
             ->first();
 
-        if ($ownerExists || $vetExists) {
-            return redirect()->route('error');
+        $validator = Validator::make($request->all(), [
+            'id_pet' => 'required',
+            'id_veterinary' => 'required',
+            'fecha' => 'required',
+            'hora_entrada' => 'required',
+            'hora_salida' => 'required',
+            'motivo' => 'required',
+            'estado' => 'required',
+            'recipe_medico' => 'required',
+        ]);
+
+        if ($ownerExists || $vetExists || $validator->fails()) {
+            return redirect()->route('error')->with('error', 'El usuario o veterinario ya se encuentra registrado con esos datos');
         }
 
         $owner->nombre = $request->nombre;
@@ -71,7 +85,7 @@ class AdminOwner extends Controller
             ->first();
 
         if ($existingOwner || $vetExists) {
-            return redirect()->route('error');
+            return redirect()->route('error')->with('error', 'El usuario o veterinario ya se encuentra registrado con esos datos');
         }
         $owner->nombre = $request->nombre;
         $owner->apellido = $request->apellido;
@@ -81,6 +95,9 @@ class AdminOwner extends Controller
         $owner->direccion = $request->direccion;
         $owner->password = Hash::make($request->password);
         $owner->save();
+
+        Mail::to($owner->correo)->send(new BienvenidaOwner($owner, $request->password));
+
         return redirect()->route('user');
     }
 }

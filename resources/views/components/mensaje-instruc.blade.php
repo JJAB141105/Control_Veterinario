@@ -6,6 +6,14 @@
 @php
 
     switch ($color) {
+        case 'rose':
+            $colorsvg = 'w-5 h-5 text-rose-600';
+            $color = 'text-sm text-gray-500 mt-4 flex items-center gap-2 bg-rose-50 px-4 py-2 rounded-full';
+            break;
+        case 'teal':
+            $colorsvg = 'w-5 h-5 text-teal-600';
+            $color = 'text-sm text-gray-500 mt-4 flex items-center gap-2 bg-teal-50 px-4 py-2 rounded-full';
+            break;
         case 'black':
             $colorsvg = 'w-5 h-5 text-black';
             $color = 'text-sm text-gray-500 mt-4 flex items-center gap-2 bg-indigo-50 px-4 py-2 rounded-full';

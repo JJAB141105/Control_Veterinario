@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use App\Models\Tratamiento;
 use App\Models\cita;
 use App\Models\vacuna;
+use App\Mail\alertaTratamiento;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Validator;
 
 class AdminTratamientos extends Controller
 {
@@ -33,7 +36,7 @@ class AdminTratamientos extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validator = Validator::make($request->all(), [
             'id_cita' => 'required|exists:citas,id',
             'enfermedad' => 'required|string',
             'vacuna_id' => 'nullable|exists:vacuna,id',
@@ -43,12 +46,15 @@ class AdminTratamientos extends Controller
             'estado' => 'required|in:En proceso,Finalizado',
         ]);
 
-        try {
-            Tratamiento::create($request->all());
-            return redirect()->back()->with('success', 'Tratamiento guardado correctamente');
-        } catch (\Exception $e) {
-            return redirect()->back()->withErrors(['error' => 'Error de base de datos: ' . $e->getMessage()]);
+        
+        if ($validator->fails()) {
+            return redirect()->route('error')->with('error', 'Tal parece que hay errores en los datos ingresados');
         }
+
+        $tratamiento = Tratamiento::create($request->all());
+        
+        Mail::to($tratamiento->cita->owner->correo)->send(new alertaTratamiento($tratamiento));
+        return redirect()->back()->with('success', 'Tratamiento creado correctamente');
     }
 
     public function edit($id)
@@ -63,12 +69,15 @@ class AdminTratamientos extends Controller
     {
         $tratamiento = Tratamiento::findOrFail($id);
 
-        $request->validate([
+        $validator = Validator::make($request->all(), [
             'enfermedad' => 'required',
             'vacuna_id' => 'nullable',
             'descripcion' => 'required',
             'estado' => 'required',
         ]);
+        if (!$tratamiento || $validator->fails()) {
+            return redirect()->route('error', 'Tal parece que hay errores en los datos ingresados');
+        }
 
         $datos = $request->all();
 
@@ -88,7 +97,7 @@ class AdminTratamientos extends Controller
 
             return redirect()->route('admin.tratamientos')->with('success', 'Tratamiento eliminado correctamente');
         } catch (\Exception $e) {
-            return redirect()->back()->withErrors(['error' => 'No se pudo eliminar el registro: ' . $e->getMessage()]);
+            return redirect()->route('error', 'Tal parece que hay errores en los datos ingresados');
         }
     }
 }

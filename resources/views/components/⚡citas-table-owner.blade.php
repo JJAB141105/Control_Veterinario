@@ -26,7 +26,13 @@ new class extends Component {
         $citas = cita::query()
             ->where('id_owner', auth()->id())
             ->when($this->search, function ($query) {
-                $query->where('id_pet', 'like', '%' . $this->search . '%')->orWhere('id_veterinary', 'like', '%' . $this->search . '%');
+                $query
+                    ->whereHas('pet', function ($q) {
+                        $q->where('nombre', 'like', '%' . $this->search . '%');
+                    })
+                    ->orWhereHas('veterinary', function ($q) {
+                        $q->where('nombre', 'like', '%' . $this->search . '%')->orWhere('apellido', 'like', '%' . $this->search . '%');
+                    });
             })
             ->when($this->estado, function ($query) {
                 $query->where('estado', 'like', '%' . $this->estado . '%');

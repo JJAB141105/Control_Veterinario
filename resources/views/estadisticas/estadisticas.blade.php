@@ -159,7 +159,7 @@
                     labels: pieLabels,
                     datasets: [{
                         label: 'Citas por Especie',
-                        data: pieData,  
+                        data: pieData,
                         backgroundColor: [
                             'rgba(255, 99, 132, 0.6)',
                             'rgba(54, 162, 235, 0.6)',
@@ -182,7 +182,7 @@
                                 padding: 20,
                                 usePointStyle: true,
                                 pointStyle: 'rectRounded',
-                                
+
                                 font: {
                                     size: 14,
                                 }

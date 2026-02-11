@@ -5,11 +5,18 @@ namespace App\Models;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\specialty;
 
 class veterinary extends Authenticatable
 {
     use HasFactory, Notifiable;
+    public function tuition()
+    {
+        return $this->belongsTo(Tuition::class, 'id_tuition');
+    }
+    public function specialty()
+    {
+        return $this->belongsTo(specialty::class, 'especialidad_id');
+    }
 
     protected $table = 'veterinary';
     protected $fillable = [
@@ -20,18 +27,13 @@ class veterinary extends Authenticatable
         'correo',
         'direccion',
         'password',
-        'colegiatura',
+        'id_tuition',
         'MPPS',
-        'especialidad_id',
+        'especialidad',
     ];
 
     protected $hidden = [
         'password',
         'remember_token',
     ];
-
-    public function specialty()
-    {
-        return $this->belongsTo(specialty::class, 'especialidad_id');
-    }
 }

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('specialties', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre')->unique();
+            $table->string('name')->unique();
             $table->text('descripcion')->nullable();
             $table->timestamps();
         });

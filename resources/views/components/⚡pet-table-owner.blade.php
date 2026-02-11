@@ -16,70 +16,45 @@ new class extends Component {
 <div>
     @if ($pet->isEmpty())
         <x-mensaje-defoult type="emerald">
-            Mascotas
+            No tienes mascotas registradas
         </x-mensaje-defoult>
     @else
-        <div class="grid grid-cols-1 sm:grid-cols-1 gap-3">
+        <div class="flex flex-col gap-3">
             @foreach ($pet as $mascota)
                 @php
-
-                    switch ($mascota->especie->nombre) {
-                        case 'Perro':
-                            $svgpet = 'dog';
-                            $color = 'h-10 w-10 rounded-full bg-sky-100 flex items-center justify-center text-sky-500';
-                            break;
-                        case 'Gato':
-                            $svgpet = 'cat';
-                            $color =
-                                'h-10 w-10 rounded-full bg-violet-100 flex items-center justify-center text-violet-500';
-                            break;
-                        case 'Pez':
-                            $svgpet = 'fish';
-                            $color =
-                                'h-10 w-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-500';
-                            break;
-                        case 'Ave':
-                            $svgpet = 'dove';
-                            $color =
-                                'h-10 w-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-500';
-                            break;
-                        case 'Reptil':
-                            $svgpet = 'staff-snake';
-                            $color = 'h-10 w-10 rounded-full bg-red-100 flex items-center justify-center text-red-500';
-                            break;
-                        case 'Caballo':
-                            $svgpet = 'horse';
-                            $color =
-                                'h-10 w-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-500';
-                            break;
-                        default:
-                            $svgpet = 'paw';
-                            $color =
-                                'h-10 w-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500';
-                            break;
-                    }
+                    $estilo = match ($mascota->especie->nombre) {
+                        'Perro' => ['icon' => 'dog', 'bg' => 'bg-sky-100 text-sky-600'],
+                        'Gato' => ['icon' => 'cat', 'bg' => 'bg-violet-100 text-violet-600'],
+                        'Pez' => ['icon' => 'fish', 'bg' => 'bg-orange-100 text-orange-600'],
+                        'Ave' => ['icon' => 'dove', 'bg' => 'bg-emerald-100 text-emerald-600'],
+                        'Reptil' => ['icon' => 'staff-snake', 'bg' => 'bg-red-100 text-red-600'],
+                        'Caballo' => ['icon' => 'horse', 'bg' => 'bg-yellow-100 text-yellow-600'],
+                        default => ['icon' => 'paw', 'bg' => 'bg-gray-100 text-gray-500'],
+                    };
                 @endphp
-                <div>
-                    <a href="{{ route('petMore', $mascota->id) }}"
-                        class="cursor-pointer border-2 border-gray-100 rounded-xl p-3 flex items-center gap-3 transition-all duration-200 hover:border-teal-200 relative">
-                        <div class="{{ $color }}">
 
+                <div
+                    class="group bg-white border border-gray-100 rounded-xl p-3 flex items-center justify-between transition-all duration-200 hover:border-emerald-200 hover:shadow-md">
 
-                            <i class="fa-solid fa-{{ $svgpet }}"></i>
-
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="h-12 w-12 rounded-full flex items-center justify-center flex-shrink-0 {{ $estilo['bg'] }}">
+                            <i class="fa-solid fa-{{ $estilo['icon'] }} text-lg"></i>
                         </div>
                         <div>
-                            <p class="font-bold text-sm text-gray-800">
+                            <h3
+                                class="font-bold text-gray-800 text-base leading-tight group-hover:text-emerald-700 transition-colors">
                                 {{ $mascota->nombre }}
-                            </p>
-                            <p class="text-xs text-gray-500">
+                            </h3>
+                            <span
+                                class="text-xs font-medium text-gray-400 bg-gray-50 px-2 py-0.5 rounded-md border border-gray-100 mt-1 inline-block">
                                 {{ $mascota->especie->nombre }}
-                            </p>
+                            </span>
                         </div>
-                        <div>
-                            asd
-                        </div>
-                    </a>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <x-btn-edti-delt :edit-route="route('petMore', $mascota->id)" :delete-route="route('petMore', $mascota->id)" />
+                    </div>
                 </div>
             @endforeach
         </div>

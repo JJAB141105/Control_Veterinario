@@ -6,22 +6,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Mi App')</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 </head>
 
 <body class="bg-gray-100 min-h-screen flex flex-col">
 
     <header class="bg-white shadow-lg">
+        @php
+            $currentRoute = request()->route()->getName();
+            $headerData = match ($currentRoute) {
+                'login' => ['text' => 'Login', 'class' => 'text-emerald-500'],
+                'register' => ['text' => 'Registro', 'class' => 'text-emerald-500'],
+                'home' => ['text' => 'Bienvenido', 'class' => 'text-emerald-500'],
+                'problem' => ['text' => 'Ayuda', 'class' => 'text-emerald-500'],
+                default => ['text' => 'Cuentas', 'class' => 'text-emerald-500'],
+            };
+        @endphp
         <nav class="flex flex-col items-center gap-4 p-4 md:grid md:grid-cols-2 md:gap-0">
-            <div class="text-3xl md:text-4xl px-4 font-bold flex items-center gap-1 cursor-pointer">
+            <a href="{{ route('home') }}"
+                class="text-3xl md:text-4xl px-4 font-bold flex items-center gap-1 cursor-pointer">
                 <span class="text-emerald-500">ZOO</span><span class="text-slate-700">CARE</span>
                 <span
-                    class="text-emerald-500 text-sm md:text-lg border-l-2 border-gray-300 pl-2 ml-2 font-medium">Cuentas</span>
-            </div>
+                    class="{{ $headerData['class'] }} text-sm md:text-lg border-l-2 border-gray-300 pl-2 ml-2 font-medium">{{ $headerData['text'] }}</span>
+            </a>
             <div class="flex justify-end">
                 <ul class="flex gap-4">
                     <li>
-                        <x-btn-simple type="emerald" href="{{ route('home') }}">Iniciar Sesión</x-btn-simple>
+                        <x-btn-simple type="emerald" href="{{ route('login') }}">Iniciar Sesión</x-btn-simple>
                     </li>
                     <li>
                         <x-btn-simple type="sky" href="{{ route('register') }}">Registrarse</x-btn-simple>
@@ -71,7 +87,7 @@
                 <h2 class="text-3xl font-bold">De interés</h2>
                 <ul class="flex flex-col gap-1 max-w-xs md:max-w-none">
                     <li>
-                        <a href="#"
+                        <a href="{{ route('home') }}"
                             class="group flex items-center gap-2 text-white hover:text-emerald-400 transition-all duration-300">
                             <span
                                 class="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-emerald-500">
@@ -86,7 +102,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="#"
+                        <a href="{{ route('home') }}"
                             class="group flex items-center gap-2 text-white hover:text-emerald-400 transition-all duration-300">
                             <span
                                 class="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-emerald-500">
@@ -101,7 +117,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="#"
+                        <a href="{{ route('problem') }}"
                             class="group flex items-center gap-2 text-white hover:text-emerald-400 transition-all duration-300">
                             <span
                                 class="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-emerald-500">
@@ -112,24 +128,8 @@
                                 </svg>
                             </span>
                             <span
-                                class="group-hover:translate-x-1 transition-transform duration-300 font-medium">Terminos
-                                y condiciones</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#"
-                            class="group flex items-center gap-2 text-white hover:text-emerald-400 transition-all duration-300">
-                            <span
-                                class="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-emerald-500">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke-width="3" stroke="currentColor" class="w-4 h-4">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                                </svg>
-                            </span>
-                            <span
-                                class="group-hover:translate-x-1 transition-transform duration-300 font-medium">Política
-                                de privacidad</span>
+                                class="group-hover:translate-x-1 transition-transform duration-300 font-medium">Problemas
+                                con mi cuenta</span>
                         </a>
                     </li>
                 </ul>
@@ -145,19 +145,21 @@
                             <span>Ubicacion</span>
                         </a></li>
                     <li><a class="flex gap-2 items-center" href="">
-                            <svg class="w-7 h-7 fill-current" xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 640 640">
+                            <svg class="w-7 h-7 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                                 <path
                                     d="M216 64C229.3 64 240 74.7 240 88L240 128L400 128L400 88C400 74.7 410.7 64 424 64C437.3 64 448 74.7 448 88L448 128L480 128C515.3 128 544 156.7 544 192L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 192C96 156.7 124.7 128 160 128L192 128L192 88C192 74.7 202.7 64 216 64zM216 176L160 176C151.2 176 144 183.2 144 192L144 240L496 240L496 192C496 183.2 488.8 176 480 176L216 176zM144 288L144 480C144 488.8 151.2 496 160 496L480 496C488.8 496 496 488.8 496 480L496 288L144 288z" />
                             </svg>
                             <span>Horarios de atencion</span>
                         </a></li>
-                    <li class="flex gap-2 items-center">
-                        <svg class="w-7 h-7 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                            <path
-                                d="M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128zM64 260L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 260L377.6 408.8C343.5 434.4 296.5 434.4 262.4 408.8L64 260z" />
-                        </svg>
-                        <span> info.zoocare@gmail.com</span>
+                    <li>
+                        <a href="mailto:info.zoocare.vet@gmail.com" class="flex gap-2 items-center">
+                            <svg class="w-7 h-7 fill-current" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 640 640">
+                                <path
+                                    d="M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128zM64 260L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 260L377.6 408.8C343.5 434.4 296.5 434.4 262.4 408.8L64 260z" />
+                            </svg>
+                            <span> info.zoocare.vet@gmail.com</span>
+                        </a>
                     </li>
                 </ul>
             </section>

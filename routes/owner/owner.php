@@ -15,7 +15,6 @@ Route::middleware(['auth:owner'])->prefix('/owner')->group(function () {
 
     Route::get('', [ownerController::class, 'index'])->name('owner');
     Route::get('/acount', [ownerController::class, 'acountOwner'])->name('acountOwner');
-    Route::get('/About', [ownerController::class, 'About'])->name('About');
 
 
     // -- citas -- //

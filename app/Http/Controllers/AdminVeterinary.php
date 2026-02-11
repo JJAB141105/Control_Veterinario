@@ -6,9 +6,14 @@ use Illuminate\Http\Request;
 use App\Models\Veterinary;
 use App\Models\Owner;
 use App\Models\Cita;
+use App\Mail\BienvenidaVeterinary;
+use Illuminate\Support\Facades\Mail;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\VeterinaryExport;
+use App\Models\Tuition;
+use App\Models\Specialty;
+use Illuminate\Support\Facades\Validator;
 
 class AdminVeterinary extends Controller
 {
@@ -16,7 +21,9 @@ class AdminVeterinary extends Controller
     public function editVeterinary($veterinary)
     {
         $veterinary = Veterinary::find($veterinary);
-        return view('usuarios.Vet.editveterinary', compact('veterinary'));
+        $tuitions = Tuition::all();
+        $specialties = Specialty::all();
+        return view('usuarios.Vet.editveterinary', compact('veterinary', 'tuitions', 'specialties'));
     }
     public function moreVeterinary($veterinary)
     {
@@ -31,16 +38,26 @@ class AdminVeterinary extends Controller
             ->where(function ($query) use ($request) {
                 $query->where('cedula', $request->cedula)
                     ->orWhere('correo', $request->correo)
-                    ->orWhere('MPPS', $request->MPPS)
-                    ->orWhere('colegiatura', $request->colegiatura);
+                    ->orWhere('MPPS', $request->MPPS);
             })->first();
 
         $ownerExists = Owner::where('cedula', $request->cedula)
             ->orWhere('correo', $request->correo)
             ->first();
 
-        if ($vetExists || $ownerExists) {
-            return redirect()->route('error');
+        $validator = Validator::make($request->all(), [
+            'id_pet' => 'required',
+            'id_veterinary' => 'required',
+            'fecha' => 'required',
+            'hora_entrada' => 'required',
+            'hora_salida' => 'required',
+            'motivo' => 'required',
+            'estado' => 'required',
+            'recipe_medico' => 'required',
+        ]);
+
+        if ($vetExists || $ownerExists || $validator->fails()) {
+            return redirect()->route('error')->with('error', 'El usuario o veterinario ya se encuentra registrado con esos datos');
         }
         $veterinary->nombre = $request->nombre;
         $veterinary->apellido = $request->apellido;
@@ -48,9 +65,9 @@ class AdminVeterinary extends Controller
         $veterinary->telefono = $request->telefono;
         $veterinary->correo = $request->correo;
         $veterinary->direccion = $request->direccion;
-        $veterinary->colegiatura = $request->colegiatura;
+        $veterinary->id_tuition = $request->id_tuition;
         $veterinary->MPPS = $request->MPPS;
-        $veterinary->especialidad = $request->especialidad;
+        $veterinary->especialidad_id = $request->especialidad_id;
         $veterinary->save();
         return redirect()->route('user');
     }
@@ -66,7 +83,6 @@ class AdminVeterinary extends Controller
         $vetExists = Veterinary::where('cedula', $request->cedula)
             ->orWhere('correo', $request->correo)
             ->orWhere('MPPS', $request->MPPS)
-            ->orWhere('colegiatura', $request->colegiatura)
             ->first();
 
         $ownerExists = Owner::where('cedula', $request->cedula)
@@ -74,7 +90,7 @@ class AdminVeterinary extends Controller
             ->first();
 
         if ($vetExists || $ownerExists) {
-            return redirect()->route('error');
+            return redirect()->route('error')->with('error', 'El usuario o veterinario ya se encuentra registrado con esos datos');
         }
         $veterinary->nombre = $request->nombre;
         $veterinary->apellido = $request->apellido;
@@ -83,10 +99,13 @@ class AdminVeterinary extends Controller
         $veterinary->correo = $request->correo;
         $veterinary->direccion = $request->direccion;
         $veterinary->password = $request->password;
-        $veterinary->colegiatura = $request->colegiatura;
+        $veterinary->id_tuition = $request->id_tuition;
         $veterinary->MPPS = $request->MPPS;
-        $veterinary->especialidad = $request->especialidad;
+        $veterinary->especialidad_id = $request->especialidad_id;
         $veterinary->save();
+
+        Mail::to($veterinary->correo)->send(new BienvenidaVeterinary($veterinary, $request->password));
+        
         return redirect()->route('user');
     }
     public function exportarExcelVeterinary()

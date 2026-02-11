@@ -60,8 +60,18 @@
                 </div>
 
                 <div>
-                    <x-lable-text label="N° Colegiatura (COLVET)" for="colegiatura" placeholder="Ej. 12345"
-                        type="text" name="colegiatura" id="colegiatura" class="sky" required="true" />
+                    <div>
+                        <label for="colegiatura" class="block text-sm font-semibold text-gray-700 mb-2">N° Colegiatura
+                            (COLVET)</label>
+                        <select name="id_tuition" id="colegiatura"
+                            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition-all"
+                            required>
+                            <option value="" disabled selected>Seleccione una opción</option>
+                            @foreach ($tuitions as $tuition)
+                                <option value="{{ $tuition->id }}">{{ $tuition->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
 
                 <div>

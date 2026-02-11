@@ -17,5 +17,22 @@
                 });
             });
         });
+        document.addEventListener('livewire:init', () => {
+
+            Livewire.on('swal:modal', (event) => {
+
+                const data = Array.isArray(event) ? event[0] : event;
+
+                Swal.fire({
+                    title: data.title,
+                    text: data.text,
+                    icon: data.type,
+                    confirmButtonText: 'Aceptar',
+                    confirmButtonColor: '#7c3aed',
+                    iconColor: data.type === 'success' ? '#10b981' : '#ef4444',
+                });
+            });
+
+        });
     </script>
 </x-dashadmin>

@@ -2,7 +2,7 @@
     <div class="flex justify-center p-4 md:p-8">
 
         <div
-            class="w-full max-w-4xl bg-white rounded-xl shadow-xl shadow-indigo-100 border-4 border-indigo-100 p-6 md:p-8 hover:border-indigo-300 transition-colors duration-300">
+            class="w-full max-w-4xl bg-white rounded-xl shadow-xl shadow-teal-100 border-4 border-teal-100 p-6 md:p-8 hover:border-teal-300 transition-colors duration-300">
 
             <div class="mb-6 border-b border-gray-100 pb-4">
                 <h1 class="text-2xl font-bold text-gray-800">Cita agendada por {{ $cita->owner->nombre }}
@@ -26,35 +26,35 @@
                 <div class="col-span-1 md:col-span-2 bg-gray-50 p-4 rounded-lg border border-gray-200">
                     <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Cita Referencia</label>
                     <div class="text-gray-700 font-medium flex flex-col md:flex-row gap-2 ">
-                        Mascota: <span class="text-indigo-600">{{ $cita->pet->nombre }}</span> <span
+                        Mascota: <span class="text-teal-600">{{ $cita->pet->nombre }}</span> <span
                             class="hidden md:block text-gray-400"> | </span>
-                        Dueño: <span class="text-indigo-600">{{ $cita->owner->nombre }}
+                        Dueño: <span class="text-teal-600">{{ $cita->owner->nombre }}
                             {{ $cita->owner->apellido }}</span>
                         <span class="hidden md:block text-gray-400"> | </span>
-                        Veterinario: <span class="text-indigo-600">{{ $cita->veterinary->nombre }}
+                        Veterinario: <span class="text-teal-600">{{ $cita->veterinary->nombre }}
                             {{ $cita->veterinary->apellido }}</span>
                     </div>
                 </div>
 
                 <div>
                     <x-lable-text label="Fecha" for="fecha" name="fecha" type="date" id="fecha"
-                        value="{{ $cita->fecha }}" readonly />
+                        value="{{ $cita->fecha }}" readonly class="teal" />
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <x-lable-text label="Entrada" for="hora_entrada" name="hora_entrada" type="time"
-                            id="hora_entrada" value="{{ $cita->hora_entrada }}" readonly />
+                            id="hora_entrada" value="{{ $cita->hora_entrada }}" readonly class="teal" />
                     </div>
                     <div>
                         <x-lable-text label="Salida" for="hora_salida" name="hora_salida" type="time"
-                            id="hora_salida" value="{{ $cita->hora_salida }}" readonly />
+                            id="hora_salida" value="{{ $cita->hora_salida }}" readonly class="teal" />
                     </div>
                 </div>
 
                 <div class="col-span-1 md:col-span-2">
                     <x-lable-text label="Motivo de la Cita" for="motivo" name="motivo" id="motivo"
-                        value="{{ $cita->motivo }}" readonly />
+                        value="{{ $cita->motivo }}" readonly class="teal" />
                 </div>
 
                 <div class="col-span-1 md:col-span-2">
@@ -68,7 +68,7 @@
 
                             <a href="{{ asset('storage/' . $cita->recipe_medico) }}"
                                 download="{{ basename($cita->recipe_medico) }}" target="_blank"
-                                class="inline-flex items-center gap-2 text-indigo-600 font-bold hover:underline">
+                                class="inline-flex items-center gap-2 text-teal-600 font-bold hover:underline">
 
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -92,9 +92,9 @@
                                 mensaje="a esta cita">Tratamientos</x-mensaje-defoult>
                         </div>
                     @else
-                        <div class="overflow-x-auto rounded-xl border border-indigo-100 shadow-sm w-auto">
+                        <div class="overflow-x-auto rounded-xl border border-teal-100 shadow-sm w-auto">
                             <table class="w-full text-center border-collapse">
-                                <thead class="bg-indigo-600 text-white">
+                                <thead class="bg-teal-600 text-white">
                                     <tr>
                                         <th class="py-4 px-4 font-semibold whitespace-nowrap text-sm">Veterinario</th>
                                         <th
@@ -105,9 +105,9 @@
                                         <th class="py-4 px-4 font-semibold whitespace-nowrap text-sm">Acciones</th>
                                     </tr>
                                 </thead>
-                                <tbody class="divide-y divide-indigo-50 bg-white">
+                                <tbody class="divide-y divide-teal-50 bg-white">
                                     @foreach ($tratamientos as $item)
-                                        <tr class="hover:bg-indigo-50 transition-colors">
+                                        <tr class="hover:bg-teal-50 transition-colors">
 
                                             <td class="py-3 px-4 text-gray-700 whitespace-nowrap text-sm">
                                                 <span class="hidden md:inline">{{ $item->cita->veterinary->nombre }}
@@ -118,7 +118,7 @@
                                             <td
                                                 class="py-3 px-4 text-gray-700 whitespace-nowrap text-xs hidden md:table-cell">
                                                 <span
-                                                    class="bg-indigo-100 px-2 py-1 rounded text-gray-600 border border-gray-200">
+                                                    class="bg-teal-100 px-2 py-1 rounded text-gray-600 border border-gray-200">
                                                     {{ \Carbon\Carbon::parse($item->fecha)->format('d/m/Y') }}
                                                 </span>
                                             </td>
@@ -160,9 +160,9 @@
             </div>
 
             <div class="flex flex-col-reverse md:flex-row items-center gap-3 pt-4 border-t border-gray-100 mt-6">
-                <x-btn-simple href="{{ url()->previous() }}" type="slate">Regresar</x-btn-simple>
+                <x-btn-simple href="{{ route('citas') }}" type="slate">Regresar</x-btn-simple>
                 @if ($cita->estado != 'Cancelada' && $cita->estado != 'Atendida')
-                    <x-btn-simple href="{{ route('citas.editCita', $cita->id) }}" type="indigo">Editar
+                    <x-btn-simple href="{{ route('citas.editCita', $cita->id) }}" type="teal">Editar
                         Cita</x-btn-simple>
                 @endif
             </div>

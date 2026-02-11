@@ -56,6 +56,14 @@
                             <x-lable-text label="Dirección" for="direccion" placeholder="Dirección" type="text"
                                 name="direccion" id="direccion" class="emerald" value="{{ $owner->direccion }}" />
                         </div>
+                        <div>
+                            <x-lable-text label="Contraseña" for="password" placeholder="Contraseña" type="password"
+                                name="password" id="password" class="emerald" maxlength="12" minlength="8" />
+                        </div>
+                        <div>
+                            <x-mensaje-instruc color="emerald"
+                                mensaje="La contraseña debe tener entre 8 y 12 caracteres." />
+                        </div>
 
                     </div>
 

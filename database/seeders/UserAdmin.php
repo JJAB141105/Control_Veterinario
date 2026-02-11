@@ -12,6 +12,7 @@ use App\Models\species;
 use App\Models\vacuna;
 use App\Models\pet;
 use App\Models\cita;
+use App\Models\Tuition;
 
 class UserAdmin extends Seeder
 {
@@ -25,9 +26,9 @@ class UserAdmin extends Seeder
             'correo' => 'veterinary@veterinary.com',
             'direccion' => 'veterinary',
             'password' => Hash::make('veterinary123'),
-            'colegiatura' => '12345678',
+            'id_tuition' => 1,
             'MPPS' => '12345678',
-            'especialidad' => '12345678',
+            'especialidad_id' => 1,
 
         ]);
         owner::create([
@@ -38,24 +39,6 @@ class UserAdmin extends Seeder
             'correo' => 'owner@owner.com',
             'direccion' => 'owner',
             'password' => Hash::make('owner123'),
-        ]);
-        species::create([
-            'nombre' => 'Otros',
-        ]);
-        species::create([
-            'nombre' => 'Perro',
-        ]);
-        species::create([
-            'nombre' => 'Gato',
-        ]);
-        species::create([
-            'nombre' => 'Ave',
-        ]);
-        species::create([
-            'nombre' => 'Reptil',
-        ]);
-        species::create([
-            'nombre' => 'Pez',
         ]);
         vacuna::create([
             'nombre' => 'Vacuna 1',

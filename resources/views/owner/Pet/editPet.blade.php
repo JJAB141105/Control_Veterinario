@@ -104,7 +104,7 @@
                 </div>
 
                 <div class="flex flex-col-reverse md:flex-row items-center gap-3 pt-4 border-t border-gray-100 mt-6">
-                    <x-btn-simple href="{{ url()->previous() }}" type="slate">
+                    <x-btn-simple href="{{ route('petMore', $pet->id) }}" type="slate">
                         Cancelar
                     </x-btn-simple>
 

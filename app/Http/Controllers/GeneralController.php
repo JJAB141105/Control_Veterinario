@@ -49,13 +49,13 @@ class GeneralController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route('home');
     }
     public function register()
     {
         return view('general.register');
     }
-    public function error()
+    public function general_error()
     {
         return view('general.error');
     }
@@ -63,13 +63,16 @@ class GeneralController extends Controller
     {
         return view('general.login');
     }
-
     public function home()
     {
-        return view('general.login');
+        return view('general.welcome');
     }
     public function route()
     {
-        return view('route');
+        return view('general.route');
+    }
+    public function problem()
+    {
+        return view('general.problem');
     }
 }

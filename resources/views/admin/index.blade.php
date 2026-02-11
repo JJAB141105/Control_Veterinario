@@ -22,7 +22,17 @@
                     <x-svg type="person" color="emerald" class="w-6 h-6" />
                 </a>
             </div>
-
+            <div
+                class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center justify-between hover:shadow-md transition-shadow">
+                <div>
+                    <a href="{{ route('citas') }}" class="text-sm font-medium text-gray-500 hover:text-rose-500">Total
+                        Citas</a>
+                    <p class="text-2xl md:text-3xl font-bold text-gray-900">{{ $citaCount }}</p>
+                </div>
+                <a href="{{ route('citas') }}" class="bg-rose-100 p-3 rounded-full hover:bg-rose-200 transition-colors">
+                    <x-svg type="cita" color="rose" class="w-6 h-6" />
+                </a>
+            </div>
             <div
                 class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center justify-between hover:shadow-md transition-shadow">
                 <div>
@@ -35,7 +45,6 @@
                     <x-svg type="vacuna" color="violet" class="w-6 h-6" />
                 </a>
             </div>
-
             <div
                 class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center justify-between hover:shadow-md transition-shadow">
                 <div>
@@ -46,19 +55,6 @@
                 <a href="{{ route('admin.tratamientos') }}"
                     class="bg-red-100 p-3 rounded-full hover:bg-red-200 transition-colors">
                     <x-svg type="tratamiento" color="red" class="w-6 h-6" />
-                </a>
-            </div>
-
-            <div
-                class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center justify-between hover:shadow-md transition-shadow">
-                <div>
-                    <a href="{{ route('citas') }}" class="text-sm font-medium text-gray-500 hover:text-indigo-600">Total
-                        Citas</a>
-                    <p class="text-2xl md:text-3xl font-bold text-gray-900">{{ $citaCount }}</p>
-                </div>
-                <a href="{{ route('citas') }}"
-                    class="bg-indigo-100 p-3 rounded-full hover:bg-indigo-200 transition-colors">
-                    <x-svg type="cita" color="indigo" class="w-6 h-6" />
                 </a>
             </div>
         </div>
@@ -176,14 +172,14 @@
     <div class="w-full mb-8">
         <div class="flex items-center justify-between mb-4 px-1">
             <h2 class="text-base md:text-lg font-semibold text-gray-800">
-                <span class="text-indigo-600">Citas</span> recientes
+                <span class="text-teal-700">Citas</span> recientes
             </h2>
         </div>
 
         <div class="bg-white rounded-3xl shadow-sm border border-gray-100">
             <div class="overflow-x-auto w-full rounded-t-3xl">
                 <table class="w-full text-center border-collapse">
-                    <thead class="bg-indigo-700 text-white">
+                    <thead class="bg-teal-700 text-white">
                         <tr>
                             <th class="py-3 px-4 font-semibold text-sm whitespace-nowrap">Estado</th>
                             <th class="py-3 px-4 font-semibold text-sm whitespace-nowrap hidden md:table-cell">Dueño
@@ -195,9 +191,9 @@
                             <th class="py-3 px-4 font-semibold text-sm whitespace-nowrap">Acciones</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-indigo-50">
+                    <tbody class="divide-y divide-teal-50">
                         @foreach ($cita->take(4) as $citas)
-                            <tr class="h-14 hover:bg-indigo-50 transition-colors">
+                            <tr class="h-14 hover:bg-teal-50 transition-colors">
                                 <td class="md:px-4 whitespace-nowrap">
                                     @if ($citas->estado == 'Pendiente')
                                         <span
@@ -235,7 +231,7 @@
                 </table>
             </div>
             <div class="p-4 border-t border-gray-50 flex justify-center">
-                <x-btn-simple type="indigo" :href="route('citas')" class="w-full md:w-auto text-center text-sm">
+                <x-btn-simple type="teal" :href="route('citas')" class="w-full md:w-auto text-center text-sm">
                     Ver todas las citas
                 </x-btn-simple>
             </div>

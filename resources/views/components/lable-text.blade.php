@@ -14,6 +14,8 @@
     'min' => null,
     'max' => null,
     'step' => null,
+    'minlength' => null,
+    'maxlength' => null,
     'wire:model.live.debounce.300ms' => null,
 ])
 
@@ -22,6 +24,14 @@
     $wire = $wire ?? $name;
 
     switch ($class) {
+        case 'teal':
+            $class =
+                'w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition-all';
+            break;
+        case 'rose':
+            $class =
+                'w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none transition-all';
+            break;
         case 'emerald':
             $class =
                 'w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all';
@@ -74,6 +84,8 @@
         @if ($max) max="{{ $max }}" @endif
         @if ($readonly) readonly @endif
         @if ($value) value="{{ $value }}" @endif
+        @if ($minlength) minlength="{{ $minlength }}" @endif
+        @if ($maxlength) maxlength="{{ $maxlength }}" @endif
         @if ($pattern) pattern="{{ $pattern }}" @endif
         @if ($type == 'number') min="{{ $min }}" max="{{ $max }}" step="{{ $step }}" @endif
         wire:model.live.debounce.300ms="{{ $wire }}"

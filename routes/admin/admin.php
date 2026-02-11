@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminVeterinary;
 use App\Http\Controllers\AdminOwner;
 use App\Http\Controllers\AdminTratamientos;
 use App\Http\Controllers\StatisticsController;
+use App\Http\Controllers\AdminPet;
 
 Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::get('', [Admin::class, 'index'])->name('admin');
@@ -67,6 +68,13 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
     Route::get('user/{owner}/ownermore', [AdminOwner::class, 'ownerMore'])->name('user.ownerMore');
 
+    //-- Pets --//
+    Route::get('pet/{id}/more', [AdminPet::class, 'more'])->name('user.petMore');
+
+    Route::get('pet/{id}/edit', [AdminPet::class, 'edit'])->name('user.petEdit');
+
+    Route::put('pet/{id}/update', [AdminPet::class, 'update'])->name('user.petUpdate');
+
 
     //-- Veterinary --//
     Route::get('user/{veterinary}/editveterinary', [AdminVeterinary::class, 'editVeterinary'])->name('user.editVeterinary');
@@ -83,7 +91,23 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
     Route::get('user/exportarPdf', [AdminVeterinary::class, 'exportarPdfVeterinary'])->name('exportarPdfVeterinary');
 
+    //-- Citas --//
+
     Route::get('citas/{cita}/citasmore', [AdminCitas::class, 'citaMore'])->name('citas.citasmore');
+
+    Route::get('/citas', [AdminCitas::class, 'citas'])->name('citas');
+
+    Route::get('/error', [Admin::class, 'error'])->name('error');
+
+
+
+    Route::get('/adminconfig', [Admin::class, 'adminconfig'])->name('adminconfig');
+
+    Route::get('/citas/{cita}/edit', [AdminCitas::class, 'editCita'])->name('citas.editCita');
+
+    Route::delete('/citas/{cita}/delete', [AdminCitas::class, 'destroyCita'])->name('destroyCita');
+
+    Route::put('/citas/{cita}/update', [AdminCitas::class, 'updateCita'])->name('updateCita');
 
     //-- Configuración y errores --//
 

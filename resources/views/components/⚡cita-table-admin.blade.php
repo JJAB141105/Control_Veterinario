@@ -37,12 +37,13 @@ new class extends Component {
                     $query->where('recipe_medico', '!=', null);
                 }
                 if ($this->otrosfiltros == 'Marecientes') {
-                    $query->orderBy('fecha', 'asc');
-                }
-                if ($this->otrosfiltros == 'Merecientes') {
                     $query->orderBy('fecha', 'desc');
                 }
+                if ($this->otrosfiltros == 'Merecientes') {
+                    $query->orderBy('fecha', 'asc');
+                }
             })
+            ->orderBy('created_at', 'desc')
             ->paginate(6);
         return [
             'citas' => $citas,
@@ -63,24 +64,25 @@ new class extends Component {
     @if ($citas->isEmpty())
         <div
             class="flex flex-col items-center justify-center py-12 text-gray-400 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
-            <x-mensaje-defoult type="indigo">Citas</x-mensaje-defoult>
+            <x-mensaje-defoult type="teal">Citas</x-mensaje-defoult>
         </div>
     @else
-        <div class="overflow-x-auto rounded-xl border border-indigo-100 shadow-sm w-auto">
+        <div class="overflow-x-auto rounded-xl border border-teal-100 shadow-sm w-auto">
             <table class="w-full text-center border-collapse">
-                <thead class="bg-indigo-600 text-white">
+                <thead class="bg-teal-700 text-white">
                     <tr>
                         <th class="py-4 px-4 font-semibold whitespace-nowrap text-sm">Dueño</th>
                         <th class="py-4 px-4 font-semibold whitespace-nowrap text-sm hidden md:table-cell">Mascota</th>
                         <th class="py-4 px-4 font-semibold whitespace-nowrap text-sm">Veterinario</th>
-                        <th class="py-4 px-4 font-semibold whitespace-nowrap text-sm hidden md:table-cell">Fecha</th>
+                        <th class="py-4 px-4 font-semibold whitespace-nowrap text-sm hidden md:table-cell">Fecha
+                            Programada</th>
                         <th class="py-4 px-4 font-semibold whitespace-nowrap text-sm">Estado</th>
                         <th class="py-4 px-4 font-semibold whitespace-nowrap text-sm">Acciones</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-indigo-50 bg-white">
+                <tbody class="divide-y divide-teal-50 bg-white">
                     @foreach ($citas as $item)
-                        <tr class="hover:bg-indigo-50 transition-colors">
+                        <tr class="hover:bg-teal-50 transition-colors">
                             <td class="py-3 px-4 text-gray-700 whitespace-nowrap text-sm">
                                 {{ $item->owner->nombre }} <span
                                     class="hidden md:inline">{{ $item->owner->apellido }}</span>
@@ -98,10 +100,16 @@ new class extends Component {
                                 <span class="md:hidden">{{ $item->veterinary->nombre }}</span>
                             </td>
 
-                            <td class="py-3 px-4 text-gray-700 whitespace-nowrap text-xs hidden md:table-cell">
-                                <span class="bg-indigo-100 px-2 py-1 rounded text-gray-600 border border-gray-200">
-                                    {{ \Carbon\Carbon::parse($item->fecha)->format('d/m/Y') }}
-                                </span>
+                            <td class="py-3 px-4 text-gray-700 hidden md:table-cell">
+                                <div class="flex flex-col">
+                                    <span class="font-semibold text-gray-800 text-sm">
+                                        {{ \Carbon\Carbon::parse($item->fecha)->format('d/m/Y') }}
+                                    </span>
+
+                                    <span class="text-xs text-gray-500 italic">
+                                        {{ \Carbon\Carbon::parse($item->fecha)->locale('es')->diffForHumans() }}
+                                    </span>
+                                </div>
                             </td>
 
                             <td class="py-3 px-4 text-sm">
@@ -134,7 +142,7 @@ new class extends Component {
                 </tbody>
             </table>
         </div>
-        <x-mensaje-instruc color="indigo" mensaje="Las citas pendientes seran atendidas por el veterinario asignado." />
+        <x-mensaje-instruc color="teal" mensaje="Las citas pendientes seran atendidas por el veterinario asignado." />
 
         <div class="mt-4">
             {{ $citas->links('pagination::pagination') }}

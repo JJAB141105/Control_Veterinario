@@ -11,7 +11,7 @@ use App\Models\tratamiento;
 use Maatwebsite\Excel\Facades\Excel;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Support\Facades\Validator;
 
 class OwnerControllerCitas extends Controller
 {
@@ -33,7 +33,18 @@ class OwnerControllerCitas extends Controller
     }
     public function updateCitaOwner(Request $request, $id)
     {
-
+        $validator = Validator::make($request->all(), [
+            'id_pet' => 'required',
+            'id_veterinary' => 'required',
+            'fecha' => 'required',
+            'hora_entrada' => 'required',
+            'hora_salida' => 'required',
+            'motivo' => 'required',
+            'recipe_medico' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return redirect()->route('general.error')->with('error', 'Tal parece que hay errores en los datos ingresados');
+        }
         $cita = cita::findOrFail($id);
 
         $cita->id_pet = $request->id_pet;

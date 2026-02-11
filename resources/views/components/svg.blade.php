@@ -5,6 +5,9 @@
 @php
 
     switch ($color) {
+        case 'rose':
+            $color = 'w-5 h-5 text-rose-600 scale-120';
+            break;
         case 'black':
             $color = 'w-5 h-5 text-black scale-120';
             break;
@@ -46,37 +49,31 @@
                 '<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />';
             break;
         case 'arroba':
-            $path = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207">
-                                    </path>';
+            $path =
+                '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path>';
             break;
         case 'person':
-            $path = '<path  d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z" />
- ';
+            $path =
+                '<path  d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z" />';
             break;
         case 'create':
-            $path = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
-                    </path>';
+            $path =
+                '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>';
         case 'lightbulb':
-            $path = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
-    </path>';
+            $path =
+                '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>';
             break;
         case 'arrow-right':
-            $path = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-        d="M14 5l7 7m0 0l-7 7m7-7H3">
-    </path>';
+            $path =
+                '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>';
             break;
         case 'arrow-left':
-            $path = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-        d="M10 19l-7-7m0 0l7-7m-7 7h18">
-    </path>';
+            $path =
+                '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>';
             break;
         case 'vacuna':
-            $path = '<path
-                                d="M19.4 6.7l-1.1-1.1c-.4-.4-1-.4-1.4 0L7.1 15.4c-.4.4-.4 1 0 1.4l1.1 1.1c.4.4 1 .4 1.4 0l9.8-9.8c.4-.4.4-1 0-1.4zM22 4.1L19.9 2 18.5 3.4 20.6 5.5 22 4.1zM6.4 17.5l-3.2 3.2 1.4 1.4 3.2-3.2-1.4-1.4z" />
- ';
+            $path =
+                '<path d="M19.4 6.7l-1.1-1.1c-.4-.4-1-.4-1.4 0L7.1 15.4c-.4.4-.4 1 0 1.4l1.1 1.1c.4.4 1 .4 1.4 0l9.8-9.8c.4-.4.4-1 0-1.4zM22 4.1L19.9 2 18.5 3.4 20.6 5.5 22 4.1zM6.4 17.5l-3.2 3.2 1.4 1.4 3.2-3.2-1.4-1.4z" />';
             break;
         case 'tratamiento':
             $path =
@@ -87,11 +84,12 @@
                 '<path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7v-5z"/>';
             break;
         case 'estadistica':
-            $path = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
-    </path>';
+            $path =
+                '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>';
             break;
-
+        case 'plus':
+            $path = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>';
+            break;
         default:
             $path =
                 '<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />';

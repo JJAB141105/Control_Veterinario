@@ -8,7 +8,7 @@
             class="w-full lg:w-1/2 bg-white rounded-xl shadow-xl border-4 border-emerald-100 p-4 hover:border-emerald-300 transition ease-in-out duration-300">
 
             <div class="flex mb-6">
-                <h2 class="text-xl md:text-2xl font-bold text-emerald-600">Mascotas</h2>
+                <h2 class="text-xl md:text-2xl font-bold text-emerald-600">Mascotas Registradas</h2>
             </div>
 
             <livewire:pet-table-owner />

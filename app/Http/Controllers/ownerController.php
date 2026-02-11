@@ -7,8 +7,11 @@ use App\Models\veterinary;
 use App\Models\pet;
 use App\Models\cita;
 use App\Models\Owner;
+use App\Mail\BienvenidaOwner;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class ownerController extends Controller
 {
@@ -28,7 +31,11 @@ class ownerController extends Controller
     }
     public function store(Request $request)
     {
-        $request->validate([
+
+        if (empty($request->all())) {
+            return redirect()->route('login');
+        }
+        $validator = Validator::make($request->all(), [
             'nombre'   => 'required|string|max:255',
             'apellido' => 'required|string|max:255',
             'cedula'   => 'required|integer|unique:owner,cedula',
@@ -37,6 +44,23 @@ class ownerController extends Controller
             'direccion' => 'required|string',
             'password' => 'required|string|min:8|confirmed',
         ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        $ownerExists = Owner::where('cedula', $request->cedula)
+            ->orWhere('correo', $request->correo)
+            ->first();
+
+        $vetExists = veterinary::where('cedula', $request->cedula)
+            ->orWhere('correo', $request->correo)
+            ->first();
+
+        if ($ownerExists || $vetExists) {
+            return redirect()->route('general.error')->with('error', 'El usuario o veterinario ya se encuentra registrado con esos datos');
+        }
+
         $owner = Owner::create([
             'nombre'    => $request->nombre,
             'apellido'  => $request->apellido,
@@ -46,8 +70,14 @@ class ownerController extends Controller
             'direccion' => $request->direccion,
             'password'  => Hash::make($request->password),
         ]);
-        Auth::guard('owner')->login($owner);
-        return view('owner.index');
+
+        if (Auth::guard('owner')->attempt(['correo' => $request->correo, 'password' => $request->password])) {
+            return redirect()->route('owner.index');
+        }
+        
+        Mail::to($owner->correo)->send(new BienvenidaOwner($owner, $request->password));
+
+        return redirect()->route('login');
     }
     public function index()
     {

@@ -6,6 +6,9 @@
 ])
 @php
     switch ($type) {
+        case 'teal':
+            $class = 'text-teal-600 font-bold';
+            break;
         case 'sky':
             $class = 'text-sky-600 font-bold';
             break;

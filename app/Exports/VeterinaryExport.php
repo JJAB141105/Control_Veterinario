@@ -14,17 +14,18 @@ class VeterinaryExport implements FromCollection, WithHeadings, ShouldAutoSize
      */
     public function collection()
     {
-        return veterinary::select(
-            'nombre',
-            'apellido',
-            'cedula',
-            'telefono',
-            'correo',
-            'direccion',
-            'colegiatura',
-            'MPPS',
-            'especialidad'
-        )->get();
+        return veterinary::join('tuitions', 'veterinary.id_tuition', '=', 'tuitions.id')
+            ->select(
+                'veterinary.nombre',
+                'veterinary.apellido',
+                'veterinary.cedula',
+                'veterinary.telefono',
+                'veterinary.correo',
+                'veterinary.direccion',
+                'tuitions.name as colegio',
+                'veterinary.MPPS',
+                'veterinary.especialidad'
+            )->get();
     }
     public function headings(): array
     {
@@ -36,7 +37,7 @@ class VeterinaryExport implements FromCollection, WithHeadings, ShouldAutoSize
             'telefono',
             'correo',
             'direccion',
-            'colegiatura',
+            'colegio',
             'MPPS',
             'especialidad',
         ];

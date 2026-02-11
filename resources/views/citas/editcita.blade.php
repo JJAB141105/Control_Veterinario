@@ -2,7 +2,7 @@
     <div class="flex justify-center p-4 md:p-8">
 
         <div
-            class="w-full max-w-4xl bg-white rounded-xl shadow-xl shadow-indigo-100 border-4 border-indigo-100 p-6 md:p-8 hover:border-indigo-300 transition-colors duration-300">
+            class="w-full max-w-4xl bg-white rounded-xl shadow-xl shadow-teal-100 border-4 border-teal-100 p-6 md:p-8 hover:border-teal-300 transition-colors duration-300">
 
             <div class="mb-6 border-b border-gray-100 pb-4">
                 <h1 class="text-2xl font-bold text-gray-800">Editar Cita de {{ $cita->owner->nombre }}
@@ -19,14 +19,14 @@
 
                     <div>
                         <x-lable-text label="Nombre Dueño" for="nombre_owner" id="nombre_owner"
-                            value="{{ $cita->owner->nombre . ' ' . $cita->owner->apellido }}" readonly />
+                            value="{{ $cita->owner->nombre . ' ' . $cita->owner->apellido }}" readonly class="teal" />
                     </div>
 
                     <div>
                         <label for="id_pet" class="block text-sm font-semibold text-gray-700 mb-2">Mascota</label>
                         <div class="relative">
                             <select name="id_pet" id="id_pet" required
-                                class="w-full appearance-none rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-white"
+                                class="w-full appearance-none rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-teal-600 focus:ring-2 focus:ring-teal-200 outline-none transition-all bg-white"
                                 oninvalid="this.setCustomValidity('Debe seleccionar la mascota')"
                                 oninput="this.setCustomValidity('')">
                                 <option value="{{ $cita->id_pet }}" selected>{{ $cita->pet->nombre }}</option>
@@ -46,7 +46,7 @@
                             class="block text-sm font-semibold text-gray-700 mb-2">Veterinario</label>
                         <div class="relative">
                             <select name="id_veterinary" id="id_veterinary" required
-                                class="w-full appearance-none rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-white"
+                                class="w-full appearance-none rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-teal-600 focus:ring-2 focus:ring-teal-200 outline-none transition-all bg-white"
                                 oninvalid="this.setCustomValidity('Debe seleccionar el veterinario')"
                                 oninput="this.setCustomValidity('')">
 
@@ -69,23 +69,23 @@
 
                     <div>
                         <x-lable-text label="Fecha" for="fecha" name="fecha" type="date" id="fecha"
-                            value="{{ $cita->fecha }}" required />
+                            value="{{ $cita->fecha }}" required class="teal" />
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <x-lable-text label="Entrada" for="hora_entrada" name="hora_entrada" type="time"
-                                id="hora_entrada" value="{{ $cita->hora_entrada }}" required />
+                                id="hora_entrada" value="{{ $cita->hora_entrada }}" required class="teal" />
                         </div>
                         <div>
                             <x-lable-text label="Salida" for="hora_salida" name="hora_salida" type="time"
-                                id="hora_salida" value="{{ $cita->hora_salida }}" required />
+                                id="hora_salida" value="{{ $cita->hora_salida }}" required class="teal" />
                         </div>
                     </div>
 
                     <div class="col-span-1 md:col-span-2">
                         <x-lable-text label="Motivo de la Cita" for="motivo" name="motivo" id="motivo"
-                            value="{{ $cita->motivo }}" required />
+                            value="{{ $cita->motivo }}" required class="teal" />
                     </div>
 
                     <div class="col-span-1 md:col-span-2">
@@ -93,7 +93,7 @@
                             Cita</label>
                         <div class="relative">
                             <select name="estado" id="estado" required onchange="actualizarColor(this)"
-                                class="w-full appearance-none rounded-lg border border-gray-300 px-4 py-2.5 outline-none transition-all bg-white font-bold border-2 focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500">
+                                class="w-full appearance-none rounded-lg border border-gray-300 px-4 py-2.5 outline-none transition-all bg-white font-bold focus:ring-2 focus:ring-rose-200 focus:border-rose-600">
 
                                 <option value="Pendiente" class="text-orange-500 font-bold"
                                     {{ $cita->estado == 'Pendiente' ? 'selected' : '' }}>
@@ -112,7 +112,7 @@
                             </select>
 
 
-                            <x-mensaje-instruc color="indigo"
+                            <x-mensaje-instruc color="teal"
                                 mensaje="El estado de la cita debe ser asignado por el veterinario." />
                             <div
                                 class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
@@ -132,11 +132,11 @@
                                 file:mr-4 file:py-2.5 file:px-4
                                 file:rounded-lg file:border-0
                                 file:text-sm file:font-semibold
-                                file:bg-indigo-50 file:text-indigo-700
-                                hover:file:bg-indigo-100
-                                cursor-pointer border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" />
+                                file:bg-teal-50 file:text-teal-700
+                                hover:file:bg-teal-100
+                                cursor-pointer border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600 focus:ring-1 focus:ring-teal-600" />
                         @if ($cita->recipe_medico)
-                            <p class="text-xs text-indigo-500 mt-2">Archivo actual:
+                            <p class="text-xs text-teal-600 mt-2">Archivo actual:
                                 {{ basename($cita->recipe_medico) }}</p>
                         @endif
                     </div>
@@ -144,8 +144,9 @@
                 </div>
 
                 <div class="flex flex-col-reverse md:flex-row items-center gap-3 pt-4 border-t border-gray-100 mt-6">
-                    <x-btn-simple href="{{ url()->previous() }}" type="slate">Regresar</x-btn-simple>
-                    <x-btn-simple type="indigo">Actualizar Cita</x-btn-simple>
+                    <x-btn-simple href="{{ route('citas.citasmore', $cita->id) }}"
+                        type="slate">Regresar</x-btn-simple>
+                    <x-btn-simple type="teal">Actualizar Cita</x-btn-simple>
                 </div>
 
             </form>

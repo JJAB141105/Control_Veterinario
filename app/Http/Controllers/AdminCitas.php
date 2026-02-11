@@ -7,7 +7,10 @@ use Illuminate\Http\Request;
 use App\Models\cita;
 use App\Models\Veterinary;
 use App\Models\pet;
+use App\Mail\editCita;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class AdminCitas extends Controller
 {
@@ -36,6 +39,19 @@ class AdminCitas extends Controller
 
     public function updateCita(Request $request, $cita)
     {
+        $validator = Validator::make($request->all(), [
+            'id_pet' => 'required',
+            'id_veterinary' => 'required',
+            'fecha' => 'required',
+            'hora_entrada' => 'required',
+            'hora_salida' => 'required',
+            'motivo' => 'required',
+            'estado' => 'required',
+            'recipe_medico' => 'nullable',
+        ]);
+        if ($validator->fails()) {
+            return redirect()->route('error')->with('error', 'Tal parece que hay errores en los datos ingresados');
+        }
         $cita = cita::find($cita);
         $cita->id_pet = $request->id_pet;
         $cita->id_veterinary = $request->id_veterinary;
@@ -43,7 +59,15 @@ class AdminCitas extends Controller
         $cita->hora_entrada = $request->hora_entrada;
         $cita->hora_salida = $request->hora_salida;
         $cita->motivo = $request->motivo;
-        $cita->estado = $request->estado;
+
+        if ($cita->estado != $request->estado) {
+            $cita->estado = $request->estado;
+            Mail::to($cita->pet->owner->correo)->send(new editCita($cita));
+        }
+        else {
+            $cita->estado = $request->estado;
+        }
+
         if ($request->hasFile('recipe_medico')) {
             $archivo = $request->file('recipe_medico');
             $nombreOriginal = $archivo->getClientOriginalName();

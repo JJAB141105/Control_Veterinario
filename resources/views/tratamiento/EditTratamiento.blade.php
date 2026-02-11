@@ -78,7 +78,7 @@
                             </label>
                             <select name="vacuna_id" id="vacuna_id"
                                 class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all bg-white">
-                                <option selected value="NULL">Ninguna</option>
+                                <option selected value="">Ninguna</option>
                                 @foreach ($vacunas as $vacuna)
                                     @if ($vacuna->dosis > 0)
                                         <option value="{{ $vacuna->id }}"

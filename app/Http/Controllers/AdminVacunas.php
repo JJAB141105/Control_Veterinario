@@ -9,6 +9,7 @@ use App\Imports\VacunasImport;
 use App\Exports\VacunasExport;
 use Livewire\Component;
 use Livewire\WithPagination;
+use Illuminate\Support\Facades\Validator;
 use Maatwebsite\Excel\Facades\Excel; // Importar Facade (perguntame que es eso) de Excel para usar la estupida exportacion
 use Barryvdh\DomPDF\Facade\Pdf; // Importar Facade de PDF para usar la ridicula exportacion
 
@@ -29,12 +30,15 @@ class AdminVacunas extends Controller
     }
     public function updateVacuna(Request $request, $vacuna)
     {
-        $request->validate([
+        $validator = Validator::make($request->all(), [
             'nombre' => 'required',
             'category' => 'required',
             'dosis' => 'required|numeric',
             'fecha' => 'required|date',
         ]);
+        if (!$vacuna || $validator->fails()) {
+            return redirect()->route('error', 'Tal parece que hay errores en los datos ingresados');
+        }
         $vacuna = vacuna::find($vacuna);
         $vacuna->nombre = $request->nombre;
         $vacuna->category_id = $request->category;

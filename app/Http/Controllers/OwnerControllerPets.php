@@ -7,6 +7,7 @@ use App\Models\cita;
 use Illuminate\Http\Request;
 use App\Models\tratamiento;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class OwnerControllerPets extends Controller
 {
@@ -18,6 +19,20 @@ class OwnerControllerPets extends Controller
     }
     public function storePet(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'nombre' => 'required',
+            'edad' => 'required',
+            'genero' => 'required',
+            'especie' => 'required',
+            'raza' => 'required',
+            'peso' => 'required',
+            'altura' => 'required',
+            'padecimiento' => 'required',
+            'fecha_nacimiento' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return redirect()->route('general.error')->with('error', 'Tal parece que hay errores en los datos ingresados');
+        }
         $pet = new pet();
         $pet->nombre = $request->nombre;
         $pet->edad = $request->edad;
@@ -47,6 +62,20 @@ class OwnerControllerPets extends Controller
     }
     public function updatePet(Request $request, $pet)
     {
+        $validator = Validator::make($request->all(), [
+            'nombre' => 'required',
+            'edad' => 'required',
+            'genero' => 'required',
+            'especie' => 'required',
+            'raza' => 'required',
+            'peso' => 'required',
+            'altura' => 'required',
+            'padecimiento' => 'required',
+            'fecha_nacimiento' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return redirect()->route('general.error')->with('error', 'Tal parece que hay errores en los datos ingresados');
+        }
         $pet = pet::find($pet);
         $pet->nombre = $request->nombre;
         $pet->edad = $request->edad;

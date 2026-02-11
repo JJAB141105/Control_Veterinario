@@ -15,6 +15,8 @@ use App\Models\pet;
 use App\Models\veterinary;
 use App\Models\species;
 use App\Models\Tratamiento;
+use App\Models\Tuition;
+use App\Models\Specialty;
 
 
 class Admin extends Controller
@@ -110,6 +112,8 @@ class Admin extends Controller
 
         $veterinary = $queryVet->latest()->get();
         $owner = $queryOwner->latest()->get();
-        return view('usuarios.user', compact('owner', 'veterinary'));
+        $tuitions = Tuition::all();
+        $specialties = Specialty::all();
+        return view('usuarios.user', compact('owner', 'veterinary', 'tuitions', 'specialties'));
     }
 }

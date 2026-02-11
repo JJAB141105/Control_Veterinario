@@ -5,6 +5,8 @@ use App\Models\pet;
 use App\Models\veterinary;
 use Livewire\WithFileUploads;
 use App\Models\cita;
+use App\Mail\alertaCita;
+use Illuminate\Support\Facades\Mail;
 
 new class extends Component {
     use WithFileUploads;
@@ -44,7 +46,7 @@ new class extends Component {
             $rutaRecipe = $this->recipe_medico->storeAs('recipes', $nombreSeguro, 'public');
         }
 
-        cita::create([
+        $cita = cita::create([
             'id_owner' => auth()->user()->id,
             'id_pet' => $this->id_pet,
             'id_veterinary' => $this->id_veterinary,
@@ -55,6 +57,9 @@ new class extends Component {
             'recipe_medico' => $rutaRecipe,
             'estado' => 'Pendiente',
         ]);
+
+        Mail::to($cita->veterinary->correo)->send(new alertaCita($cita));
+
         $this->reset(['id_pet', 'id_veterinary', 'fecha', 'motivo', 'hora_entrada', 'hora_salida', 'recipe_medico']);
         $this->dispatch('cita-creada', message: 'La cita se ha creado exitosamente.', type: 'success');
     }
@@ -62,7 +67,7 @@ new class extends Component {
 ?>
 
 <div>
-    <form wire:submit.prevent="save" enctype="multipart/form-data" class="space-y-6">
+    <form wire:submit.prevent="save" enctype="multipart/form-data" class="space-y-6" novalidate>
         @csrf
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -71,7 +76,9 @@ new class extends Component {
                 <label for="id_pet" class="block text-sm font-semibold text-gray-700 mb-2">Mascota</label>
                 <div class="relative">
                     <select wire:model="id_pet" id="id_pet" required
-                        class="w-full appearance-none rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white cursor-pointer">
+                        class="w-full appearance-none rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all bg-white cursor-pointer
+                        @error('id_pet') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                        @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
                         <option value="">Selecciona tu mascota...</option>
                         @foreach ($mascotas as $mascota)
                             <option value="{{ $mascota->id }}">{{ $mascota->nombre }}</option>
@@ -83,13 +90,18 @@ new class extends Component {
                         </svg>
                     </div>
                 </div>
+                @error('id_pet')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="id_veterinary" class="block text-sm font-semibold text-gray-700 mb-2">Veterinario</label>
                 <div class="relative">
                     <select wire:model="id_veterinary" name="id_veterinary" id="id_veterinary" required
-                        class="w-full appearance-none rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white cursor-pointer">
+                        class="w-full appearance-none rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all bg-white cursor-pointer
+                        @error('id_veterinary') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                        @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
                         <option value="">Selecciona un especialista...</option>
                         @foreach ($veterinarios as $veterinario)
                             <option value="{{ $veterinario->id }}">
@@ -103,32 +115,55 @@ new class extends Component {
                         </svg>
                     </div>
                 </div>
+                @error('id_veterinary')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="fecha" class="block text-sm font-semibold text-gray-700 mb-2">Fecha deseada</label>
                 <input wire:model="fecha" type="date" name="fecha" id="fecha" required autocomplete="off"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all cursor-pointer">
+                    class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all cursor-pointer
+                    @error('fecha') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                    @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
+                @error('fecha')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="motivo" class="block text-sm font-semibold text-gray-700 mb-2">Motivo de Consulta</label>
                 <input wire:model="motivo" type="text" name="motivo" id="motivo" required autocomplete="off"
                     placeholder="Ej. Vacunación, Malestar..."
-                    class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+                    class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all
+                    @error('motivo') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                    @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
+                @error('motivo')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="hora_entrada" class="block text-sm font-semibold text-gray-700 mb-2">Hora de Entrada</label>
                 <input wire:model="hora_entrada" type="time" name="hora_entrada" id="hora_entrada" required
-                    class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all cursor-pointer">
+                    class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all cursor-pointer
+                    @error('hora_entrada') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                    @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
+                @error('hora_entrada')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="hora_salida" class="block text-sm font-semibold text-gray-700 mb-2">Hora de Salida
                     (Estimada)</label>
                 <input wire:model="hora_salida" type="time" name="hora_salida" id="hora_salida" required
-                    class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all cursor-pointer">
+                    class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all cursor-pointer
+                    @error('hora_salida') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                    @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
+                @error('hora_salida')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="col-span-1 md:col-span-2">
@@ -142,9 +177,14 @@ new class extends Component {
                         file:text-sm file:font-semibold
                         file:bg-emerald-50 file:text-emerald-700
                         hover:file:bg-emerald-100
-                        cursor-pointer border border-gray-300 rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500
+                        cursor-pointer border rounded-lg focus:outline-none focus:ring-1
+                        @error('recipe_medico') border-red-500 focus:border-red-500 focus:ring-red-500 
+                        @else border-gray-300 focus:border-emerald-500 focus:ring-emerald-500 @enderror
                     " />
                 <p class="mt-1 text-xs text-gray-500">Formatos permitidos: PDF, JPG, PNG.</p>
+                @error('recipe_medico')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
         </div>

@@ -64,24 +64,114 @@
                     </div>
 
                     <div>
-                        <x-lable-text label="N° Colegiatura" for="colegiatura" placeholder="N° Colegiatura"
-                            type="text" name="colegiatura" id="colegiatura" class="sky"
-                            value="{{ $veterinary->colegiatura }}" />
+                        <div x-data="{ open: false, selectedName: '{{ $veterinary->tuition->name ?? 'Seleccione una opción' }}', selectedId: '{{ $veterinary->id_tuition }}' }" class="relative" @click.outside="open = false">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Colegiatura</label>
+                            <input type="hidden" name="id_tuition" x-model="selectedId" required>
+                            <button type="button" @click="open = !open"
+                                class="w-full bg-white text-left flex justify-between items-center rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition-all shadow-sm hover:border-sky-300">
+                                <span x-text="selectedId ? selectedName : 'Seleccione una opción'"
+                                    :class="{ 'text-gray-500': !selectedId, 'text-gray-900': selectedId }"></span>
+                                <svg class="w-5 h-5 text-gray-400 transition-transform duration-200"
+                                    :class="{ 'rotate-180': open }" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div x-show="open" x-transition:enter="transition ease-out duration-200"
+                                x-transition:enter-start="opacity-0 translate-y-1"
+                                x-transition:enter-end="opacity-100 translate-y-0"
+                                x-transition:leave="transition ease-in duration-150"
+                                x-transition:leave-start="opacity-100 translate-y-0"
+                                x-transition:leave-end="opacity-0 translate-y-1"
+                                class="absolute z-50 w-full mt-2 bg-white border border-gray-100 rounded-xl shadow-xl max-h-60 overflow-y-auto custom-scrollbar ring-1 ring-black ring-opacity-5">
+
+                                <div class="py-1">
+                                    @forelse ($tuitions as $tuition)
+                                        <div @click="selectedName = '{{ $tuition->name }}'; selectedId = '{{ $tuition->id }}'; open = false"
+                                            class="px-4 py-3 hover:bg-sky-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
+                                            <span
+                                                class="font-medium group-hover:text-sky-700">{{ $tuition->name }}</span>
+                                            <span x-show="selectedId == '{{ $tuition->id }}'" class="text-sky-600">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2" d="M5 13l4 4L19 7" />
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    @empty
+                                        <div class="px-4 py-3 text-gray-400 italic text-center">No hay colegiaturas
+                                            registradas
+                                        </div>
+                                    @endforelse
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div>
-                        <x-lable-text label="Registro MPPS" for="MPPS" placeholder="Registro MPPS" type="text"
-                            name="MPPS" id="MPPS" class="sky" value="{{ $veterinary->MPPS }}" />
+                        <x-lable-text label="Registro MPPS" for="MPPS" placeholder="Registro MPPS"
+                            type="text" name="MPPS" id="MPPS" class="sky"
+                            value="{{ $veterinary->MPPS }}" />
                     </div>
 
                     <div>
-                        <x-lable-text label="Especialidad" for="especialidad" placeholder="Especialidad" type="text"
-                            name="especialidad" id="especialidad" class="sky"
-                            value="{{ $veterinary->especialidad }}" />
+                        <div x-data="{ open: false, selectedName: '{{ $veterinary->specialty->name ?? 'Seleccione una opción' }}', selectedId: '{{ $veterinary->especialidad_id }}' }" class="relative" @click.outside="open = false">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Especialidad</label>
+                            <input type="hidden" name="especialidad_id" x-model="selectedId" required>
+                            <button type="button" @click="open = !open"
+                                class="w-full bg-white text-left flex justify-between items-center rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition-all shadow-sm hover:border-sky-300">
+                                <span x-text="selectedId ? selectedName : 'Seleccione una opción'"
+                                    :class="{ 'text-gray-500': !selectedId, 'text-gray-900': selectedId }"></span>
+                                <svg class="w-5 h-5 text-gray-400 transition-transform duration-200"
+                                    :class="{ 'rotate-180': open }" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div x-show="open" x-transition:enter="transition ease-out duration-200"
+                                x-transition:enter-start="opacity-0 translate-y-1"
+                                x-transition:enter-end="opacity-100 translate-y-0"
+                                x-transition:leave="transition ease-in duration-150"
+                                x-transition:leave-start="opacity-100 translate-y-0"
+                                x-transition:leave-end="opacity-0 translate-y-1"
+                                class="absolute z-50 w-full mt-2 bg-white border border-gray-100 rounded-xl shadow-xl max-h-60 overflow-y-auto custom-scrollbar ring-1 ring-black ring-opacity-5">
+
+                                <div class="py-1">
+                                    @forelse ($specialties as $specialty)
+                                        <div @click="selectedName = '{{ $specialty->name }}'; selectedId = '{{ $specialty->id }}'; open = false"
+                                            class="px-4 py-3 hover:bg-sky-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
+                                            <span
+                                                class="font-medium group-hover:text-sky-700">{{ $specialty->name }}</span>
+                                            <span x-show="selectedId == '{{ $specialty->id }}'" class="text-sky-600">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2" d="M5 13l4 4L19 7" />
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    @empty
+                                        <div class="px-4 py-3 text-gray-400 italic text-center">No hay colegiaturas
+                                            registradas
+                                        </div>
+                                    @endforelse
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <x-lable-text label="Contraseña" for="contraseña" placeholder="Contraseña" type="password"
+                            name="contraseña" id="contraseña" class="sky" maxlength="12" minlength="8" />
                     </div>
 
                 </div>
-
+                <div class="mt-6">
+                    <x-mensaje-instruc color="sky"
+                        mensaje="La contraseña debe tener al menos 8 caracteres y no mas de 12" />
+                </div>
                 <div class="flex flex-col-reverse md:flex-row items-center gap-3 pt-4 border-t border-gray-100 mt-6">
                     <x-btn-simple href="{{ route('user.veterinaryMore', $veterinary->id) }}" type="slate">
                         Regresar

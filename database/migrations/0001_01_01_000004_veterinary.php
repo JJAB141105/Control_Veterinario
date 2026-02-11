@@ -17,7 +17,8 @@ return new class extends Migration
             $table->string('correo')->unique();
             $table->string('direccion');
             $table->string('password');
-            $table->string('colegiatura')->unique();
+            $table->unsignedBigInteger('id_tuition');
+            $table->foreign('id_tuition')->references('id')->on('tuitions')->onDelete('cascade');
             $table->string('MPPS')->unique();
             $table->foreignId('especialidad_id')
                 ->constrained('specialties')

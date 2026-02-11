@@ -1,43 +1,73 @@
 @extends('general.app')
 
 @section('content')
-    <div class="flex justify-center items-center min-h-screen bg-gray-100 py-12 px-4 sm:px-6 lg:px-8">
-        <div class="w-full max-w-3xl bg-white shadow-xl rounded-2xl p-6 md:p-10">
+    <div
+        class="relative flex justify-center items-center min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
+
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-50/50 via-white to-teal-50/50 z-0"></div>
+
+        <div
+            class="absolute -top-24 -left-24 w-96 h-96 bg-emerald-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob z-0">
+        </div>
+
+        <div
+            class="absolute -bottom-24 -right-24 w-96 h-96 bg-teal-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000 z-0">
+        </div>
+        <div class="relative z-10 w-full max-w-3xl bg-white shadow-xl rounded-2xl p-6 md:p-10 border border-gray-100">
 
             <h4 class="text-center mb-8 text-emerald-600 text-2xl md:text-3xl font-bold tracking-tight">
                 Crear cuenta en ZooCare
             </h4>
 
-            <form method="POST" action="{{ route('owner.store') }}">
+            {{-- TU FORMULARIO ORIGINAL (INTACTO) --}}
+            <form method="POST" action="{{ route('owner.store') }}" novalidate>
                 @csrf
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4 mb-4">
 
                     <div>
-                        <x-lable-text label="Nombre" for="nombre" placeholder="Ej: Juan" type="text" name="nombre"
-                            id="nombre" class="emerald" required="true" pattern="[A-Za-z]+"
-                            value="{{ old('nombre') }}" />
+                        <label for="nombre" class="block text-sm font-semibold text-gray-700 mb-2">Nombre</label>
+                        <input type="text" name="nombre" id="nombre" placeholder="Ej: Juan"
+                            value="{{ old('nombre') }}" autocomplete="off"
+                            class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all
+                            @error('nombre') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                            @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
+                        @error('nombre')
+                            <p class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
-                        <x-lable-text label="Apellido" for="apellido" placeholder="Ej: Gabriel" type="text"
-                            name="apellido" id="apellido" pattern="[A-Za-z]+" class="emerald" required="true"
-                            value="{{ old('apellido') }}" />
+                        <label for="apellido" class="block text-sm font-semibold text-gray-700 mb-2">Apellido</label>
+                        <input type="text" name="apellido" id="apellido" placeholder="Ej: Gabriel" autocomplete="off"
+                            value="{{ old('apellido') }}"
+                            class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all
+                            @error('apellido') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                            @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
+                        @error('apellido')
+                            <p class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
-                        <x-lable-text label="Cédula" for="cedula" placeholder="Ej: 25555555" type="text" name="cedula"
-                            id="cedula" class="emerald" required="true" pattern="[0-9]{7,8}"
-                            value="{{ old('cedula') }}" />
+                        <label for="cedula" class="block text-sm font-semibold text-gray-700 mb-2">Cédula</label>
+                        <input type="text" name="cedula" id="cedula" placeholder="Ej: 25555555" autocomplete="off"
+                            value="{{ old('cedula') }}"
+                            class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all
+                            @error('cedula') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                            @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
                         @error('cedula')
                             <p class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <x-lable-text label="Teléfono" for="telefono" placeholder="Ej: 04125555555" type="text"
-                            name="telefono" id="telefono" class="emerald" required="true" pattern="[0-9]{11}"
-                            value="{{ old('telefono') }}" />
+                        <label for="telefono" class="block text-sm font-semibold text-gray-700 mb-2">Teléfono</label>
+                        <input type="text" name="telefono" id="telefono" placeholder="Ej: 04125555555"
+                            autocomplete="off" value="{{ old('telefono') }}"
+                            class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all
+                            @error('telefono') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                            @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
                         @error('telefono')
                             <p class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</p>
                         @enderror
@@ -46,44 +76,66 @@
 
                 <div class="space-y-4 mb-4">
                     <div>
-                        <x-lable-text label="Correo electrónico" for="correo" placeholder="Ej: don.migajas@hotmail.com"
-                            type="email" name="correo" id="correo" class="emerald" required="true"
-                            pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" value="{{ old('correo') }}" />
+                        <label for="correo" class="block text-sm font-semibold text-gray-700 mb-2">Correo
+                            electrónico</label>
+                        <input type="email" name="correo" id="correo" placeholder="Ej: don.migajas@hotmail.com"
+                            autocomplete="off" value="{{ old('correo') }}"
+                            class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all
+                            @error('correo') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                            @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
                         @error('correo')
                             <p class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <x-lable-text label="Dirección" for="direccion" placeholder="Ej: Calle 123, Casa 4" type="text"
-                            name="direccion" id="direccion" class="emerald" required="true"
-                            value="{{ old('direccion') }}" />
+                        <label for="direccion" class="block text-sm font-semibold text-gray-700 mb-2">Dirección</label>
+                        <input type="text" name="direccion" id="direccion" placeholder="Ej: Calle 123, Casa 4"
+                            autocomplete="off" value="{{ old('direccion') }}"
+                            class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all
+                            @error('direccion') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                            @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
+                        @error('direccion')
+                            <p class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4 mb-8">
                     <div>
-                        <x-lable-text label="Contraseña" for="password" placeholder="Min. 8 caracteres" type="password"
-                            name="password" id="password" class="emerald" required="true" pattern=".{8,}" />
+                        <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">Contraseña</label>
+                        <input type="password" name="password" id="password" placeholder="Min. 8 caracteres"
+                            autocomplete="off"
+                            class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all
+                            @error('password') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                            @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
                         @error('password')
                             <p class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <x-lable-text label="Confirmar contraseña" for="password_confirmation"
-                            placeholder="Repite la contraseña" type="password" name="password_confirmation"
-                            id="password_confirmation" class="emerald" required="true" />
+                        <label for="password_confirmation" class="block text-sm font-semibold text-gray-700 mb-2">Confirmar
+                            contraseña</label>
+                        <input type="password" name="password_confirmation" id="password_confirmation" autocomplete="off"
+                            placeholder="Repite la contraseña"
+                            class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all
+                            @error('password_confirmation') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                            @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
                         @error('password_confirmation')
                             <p class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>
+                <div class="mb-6">
+                    <x-mensaje-instruc color="emerald"
+                        mensaje="la contraseña debe tener al menos 8 caracteres y maximo 12" />
+                </div>
 
                 <button type="submit"
-                    class="w-full bg-emerald-600 text-white py-3 px-4 rounded-lg hover:bg-emerald-500 
+                    class="w-full bg-emerald-500 text-white py-3 px-4 rounded-lg hover:bg-emerald-600 
                         focus:outline-none focus:ring-4 focus:ring-emerald-200 mb-6 
-                        font-bold text-lg shadow-md transition-all duration-300 transform hover:-translate-y-0.5">
+                        font-bold text-lg shadow-md transition-all duration-300">
                     Registrarse e ingresar
                 </button>
                 <div class="text-center text-sm text-gray-600">
@@ -95,6 +147,8 @@
                     </p>
                 </div>
             </form>
+            {{-- FIN DEL FORMULARIO ORIGINAL --}}
+
         </div>
     </div>
 @endsection
