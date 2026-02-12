@@ -52,8 +52,8 @@
             </div>
 
             <div class="col-span-1 md:col-span-2">
-                <x-lable-text label="Contraseña" for="password" placeholder="••••••••••" type="password" name="password"
-                    id="password" class="emerald" required="true" pattern=".{8,20}" />
+                <x-lable-text label="Contraseña (8-20 caracteres)" for="password" placeholder="••••••••••"
+                    type="password" name="password" id="password" class="emerald" required="true" pattern=".{8,20}" />
             </div>
         </div>
 

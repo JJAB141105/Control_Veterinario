@@ -57,9 +57,9 @@
                         class="emerald" value="{{ $pet->padecimiento }}" readonly />
                 </div>
 
-                <x-lable-text label="Fecha de nacimiento (Opcional)" for="fecha_nacimiento"
-                    placeholder="Fecha de nacimiento" type="date" name="fecha_nacimiento" id="fecha_nacimiento"
-                    class="emerald" value="{{ $pet->fecha_nacimiento }}" readonly />
+                <x-lable-text label="Fecha de nacimiento" for="fecha_nacimiento" placeholder="Fecha de nacimiento"
+                    type="date" name="fecha_nacimiento" id="fecha_nacimiento" class="emerald"
+                    value="{{ $pet->fecha_nacimiento }}" readonly />
             </div>
             @include('partials.Pet.PetCitaList')
             @include('partials.Pet.PetTratamientoList')

@@ -69,7 +69,7 @@ new class extends Component {
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
-                        <x-btn-edti-delt :edit-route="route('petMore', $mascota->id)" />
+                        <x-btn-edti-delt :view-route="route('petMore', $mascota->id)" />
                         <button type="button"
                             class="text-gray-500 hover:text-red-600 hover:bg-red-50 p-2 rounded-full transition"
                             title="Eliminar" @click="$dispatch('confirmar-eliminacion', { id: {{ $mascota->id }} })">

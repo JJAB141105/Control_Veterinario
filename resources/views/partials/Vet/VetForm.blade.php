@@ -151,12 +151,14 @@
             </div>
 
             <div>
-                <x-lable-text label="Contraseña" for="passwordImput" placeholder="••••••••••" type="password"
-                    name="password" id="passwordImput" class="sky" required="true" pattern=".{8,20}" />
+                <x-lable-text label="Contraseña (8-20 caracteres)" for="passwordImput" placeholder="••••••••••"
+                    type="password" name="password" id="passwordImput" class="sky" required="true"
+                    pattern=".{8,20}" />
             </div>
 
         </div>
-
+        <x-mensaje-instruc color="sky" mensaje="Puede agregar mas especialidades en configuraciones" />
+        
         <div class="flex flex-col-reverse md:flex-row items-center gap-3 pt-4 border-t border-gray-100 mt-6">
             <button type="button" onclick="document.getElementById('formVeterinario').classList.add('hidden')"
                 class="w-full md:w-auto text-center px-6 py-2.5 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 hover:text-gray-900 transition-colors duration-200">

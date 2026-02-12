@@ -25,8 +25,9 @@ class AdminVacunas extends Controller
 
     public function editVacuna($vacuna)
     {
+        $species = species::all();
         $vacuna = vacuna::find($vacuna);
-        return view('vacunas.editvacuna', compact('vacuna'));
+        return view('vacunas.editvacuna', compact('vacuna', 'species'));
     }
     public function updateVacuna(Request $request, $vacuna)
     {

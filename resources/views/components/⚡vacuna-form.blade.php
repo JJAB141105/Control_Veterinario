@@ -189,7 +189,7 @@ new class extends Component {
             const selectedDate = e.target.value;
 
             if (selectedDate && selectedDate <= today) {
-                errorSpan.textContent = 'Fecha minima: 2 dias posteriores a hoy';
+                errorSpan.textContent = 'Minima fecha posible: 2 dias posterior a hoy';
                 errorSpan.classList.remove('hidden');
                 input.classList.add('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
                 input.classList.remove('border-gray-300', 'focus:border-violet-500',
