@@ -30,15 +30,15 @@ new class extends Component {
     {
         $this->validate([
             'id_cita' => 'required|exists:citas,id',
-            'enfermedad' => 'required|string|max:255',
+            'enfermedad' => 'required|string|max:255|regex:/^[a-zA-Z\s]+$/',
             'fecha_inicio' => 'required|date',
             'fecha_fin' => 'required|date|after_or_equal:fecha_inicio',
             'estado' => 'required|string',
             'vacuna_id' => 'nullable|exists:vacuna,id',
-            'descripcion' => 'required|string',
+            'descripcion' => 'required|string|regex:/^[a-zA-Z\s]+$/',
         ]);
 
-        $tratamiento = Tratamiento::create([
+        Tratamiento::create([
             'id_cita' => $this->id_cita,
             'enfermedad' => $this->enfermedad,
             'fecha_inicio' => $this->fecha_inicio,
@@ -152,7 +152,7 @@ new class extends Component {
                 <div>
                     <label for="fecha_inicio" class="block text-sm font-semibold text-gray-700 mb-2">Fecha de
                         Inicio</label>
-                    <input type="date" wire:model="fecha_inicio" id="fecha_inicio"
+                    <input type="date" wire:model="fecha_inicio" id="fecha_inicio" min="{{ date('Y-m-d') }}"
                         class="w-full rounded-lg border pl-4 pr-4 py-2.5 text-gray-700 outline-none transition-all
                         @error('fecha_inicio') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
                         @else border-gray-300 focus:border-red-500 focus:ring-2 focus:ring-red-200 @enderror">
@@ -322,8 +322,10 @@ new class extends Component {
     (function() {
         const input = document.getElementById('descripcion');
         const input2 = document.getElementById('enfermedad');
+        const fechaInicio = document.getElementById('fecha_inicio');
+        const fechaFin = document.getElementById('fecha_fin');
 
-        const sanitize = (value) => value.replace(/[^\p{L}\p{N} \-']/gu, '');
+        const sanitize = (value) => value.replace(/[^\p{L} \-']/gu, '');
 
         if (input) {
             input.addEventListener('input', (e) => {
@@ -343,6 +345,24 @@ new class extends Component {
                 if (sanitized !== e.target.value) {
                     e.target.value = sanitized;
                     e.target.dispatchEvent(new Event('input', {
+                        bubbles: true
+                    }));
+                }
+            });
+        }
+
+        if (fechaInicio && fechaFin) {
+            // Set initial min for fecha_fin
+            if (fechaInicio.value) {
+                fechaFin.min = fechaInicio.value;
+            }
+
+            fechaInicio.addEventListener('change', function() {
+                fechaFin.min = this.value;
+                if (fechaFin.value && fechaFin.value < this.value) {
+                    fechaFin.value = this.value;
+                    // Trigger input event for Livewire updates if needed
+                    fechaFin.dispatchEvent(new Event('input', {
                         bubbles: true
                     }));
                 }

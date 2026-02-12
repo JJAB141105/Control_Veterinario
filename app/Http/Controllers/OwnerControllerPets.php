@@ -24,11 +24,11 @@ class OwnerControllerPets extends Controller
             'edad' => 'required',
             'genero' => 'required',
             'especie' => 'required',
-            'raza' => 'required',
-            'peso' => 'required',
-            'altura' => 'required',
-            'padecimiento' => 'required',
-            'fecha_nacimiento' => 'required',
+            'raza' => 'nullable',
+            'peso' => 'nullable',
+            'altura' => 'nullable',
+            'padecimiento' => 'nullable',
+            'fecha_nacimiento' => 'nullable',
         ]);
         if ($validator->fails()) {
             return redirect()->route('general.error')->with('error', 'Tal parece que hay errores en los datos ingresados');
@@ -67,11 +67,11 @@ class OwnerControllerPets extends Controller
             'edad' => 'required',
             'genero' => 'required',
             'especie' => 'required',
-            'raza' => 'required',
-            'peso' => 'required',
-            'altura' => 'required',
-            'padecimiento' => 'required',
-            'fecha_nacimiento' => 'required',
+            'raza' => 'nullable',
+            'peso' => 'nullable',
+            'altura' => 'nullable',
+            'padecimiento' => 'nullable',
+            'fecha_nacimiento' => 'nullable',
         ]);
         if ($validator->fails()) {
             return redirect()->route('general.error')->with('error', 'Tal parece que hay errores en los datos ingresados');

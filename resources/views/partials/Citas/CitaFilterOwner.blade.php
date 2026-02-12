@@ -1,4 +1,4 @@
-<div class="mb-6 bg-white p-4 rounded-xl shadow-sm shadow-violet-100">
+<div class="mb-6 bg-white p-4 w-full rounded-xl shadow-sm shadow-violet-100">
 
     <div class="flex flex-col md:flex-row gap-4 items-end">
 
@@ -14,7 +14,7 @@
             <label for="estado" class="block text-sm font-semibold text-gray-700 mb-2">Estado</label>
             <div x-data="{ open: false, selectedName: 'Todos', selectedId: @entangle('estado').live }" class="relative" @click.outside="open = false">
                 <button type="button" @click="open = !open"
-                    class="w-full bg-white text-left flex justify-between items-center rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all shadow-sm hover:border-violet-300">
+                    class="w-full bg-white text-left flex justify-between items-center rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all shadow-sm hover:border-emerald-300">
                     <span x-text="selectedId ? selectedName : 'Todos'"
                         :class="{ 'text-gray-500': !selectedId, 'text-gray-900': selectedId }"></span>
                     <svg class="w-5 h-5 text-gray-400 transition-transform duration-200" :class="{ 'rotate-180': open }"
@@ -33,9 +33,9 @@
 
                     <div class="py-1">
                         <div @click="selectedName = 'Todos'; selectedId = ''; open = false"
-                            class="px-4 py-3 hover:bg-violet-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
-                            <span class="font-medium group-hover:text-violet-700">Todos</span>
-                            <span x-show="!selectedId" class="text-violet-600">
+                            class="px-4 py-3 hover:bg-emerald-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
+                            <span class="font-medium group-hover:text-emerald-700">Todos</span>
+                            <span x-show="!selectedId" class="text-emerald-600">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M5 13l4 4L19 7" />
@@ -43,9 +43,9 @@
                             </span>
                         </div>
                         <div @click="selectedName = 'Pendiente'; selectedId = 'Pendiente'; open = false"
-                            class="px-4 py-3 hover:bg-violet-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
-                            <span class="font-medium group-hover:text-violet-700">Pendiente</span>
-                            <span x-show="selectedId == 'Pendiente'" class="text-violet-600">
+                            class="px-4 py-3 hover:bg-emerald-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
+                            <span class="font-medium group-hover:text-emerald-700">Pendiente</span>
+                            <span x-show="selectedId == 'Pendiente'" class="text-emerald-600">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M5 13l4 4L19 7" />
@@ -53,9 +53,9 @@
                             </span>
                         </div>
                         <div @click="selectedName = 'Atendida'; selectedId = 'Atendida'; open = false"
-                            class="px-4 py-3 hover:bg-violet-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
-                            <span class="font-medium group-hover:text-violet-700">Atendida</span>
-                            <span x-show="selectedId == 'Atendida'" class="text-violet-600">
+                            class="px-4 py-3 hover:bg-emerald-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
+                            <span class="font-medium group-hover:text-emerald-700">Atendida</span>
+                            <span x-show="selectedId == 'Atendida'" class="text-emerald-600">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M5 13l4 4L19 7" />
@@ -63,9 +63,9 @@
                             </span>
                         </div>
                         <div @click="selectedName = 'Cancelada'; selectedId = 'Cancelada'; open = false"
-                            class="px-4 py-3 hover:bg-violet-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
-                            <span class="font-medium group-hover:text-violet-700">Cancelada</span>
-                            <span x-show="selectedId == 'Cancelada'" class="text-violet-600">
+                            class="px-4 py-3 hover:bg-emerald-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
+                            <span class="font-medium group-hover:text-emerald-700">Cancelada</span>
+                            <span x-show="selectedId == 'Cancelada'" class="text-emerald-600">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M5 13l4 4L19 7" />
@@ -81,8 +81,8 @@
             <label for="otrosfiltros" class="block text-sm font-semibold text-gray-700 mb-2">Otros Filtros</label>
             <div x-data="{ open: false, selectedName: 'Seleccionar filtro', selectedId: @entangle('otrosfiltros').live }" class="relative" @click.outside="open = false">
                 <button type="button" @click="open = !open"
-                    class="w-full bg-white text-left flex justify-between items-center rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all shadow-sm hover:border-violet-300">
-                    <span x-text="selectedId ? selectedName : 'Seleccionar filtro'"
+                    class="w-full bg-white text-left flex justify-between items-center rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all shadow-sm hover:border-emerald-300">
+                    <span x-text="selectedId ? selectedName : 'Todos'"
                         :class="{ 'text-gray-500': !selectedId, 'text-gray-900': selectedId }"></span>
                     <svg class="w-5 h-5 text-gray-400 transition-transform duration-200" :class="{ 'rotate-180': open }"
                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -99,30 +99,30 @@
                     style="display: none;">
 
                     <div class="py-1">
-                        <div @click="selectedName = 'Seleccionar filtro'; selectedId = ''; open = false"
-                            class="px-4 py-3 hover:bg-violet-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
-                            <span class="font-medium group-hover:text-violet-700">Seleccionar filtro</span>
-                            <span x-show="!selectedId" class="text-violet-600">
+                        <div @click="selectedName = 'Todos'; selectedId = ''; open = false"
+                            class="px-4 py-3 hover:bg-emerald-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
+                            <span class="font-medium group-hover:text-emerald-700">Todos</span>
+                            <span x-show="!selectedId" class="text-emerald-600">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M5 13l4 4L19 7" />
                                 </svg>
                             </span>
                         </div>
-                        <div @click="selectedName = 'Sin Receta'; selectedId = 'Srecetas'; open = false"
-                            class="px-4 py-3 hover:bg-violet-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
-                            <span class="font-medium group-hover:text-violet-700">Sin Receta</span>
-                            <span x-show="selectedId == 'Srecetas'" class="text-violet-600">
+                        <div @click="selectedName = 'Sin Recipe'; selectedId = 'Srecetas'; open = false"
+                            class="px-4 py-3 hover:bg-emerald-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
+                            <span class="font-medium group-hover:text-emerald-700">Sin Recipe</span>
+                            <span x-show="selectedId == 'Srecetas'" class="text-emerald-600">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M5 13l4 4L19 7" />
                                 </svg>
                             </span>
                         </div>
-                        <div @click="selectedName = 'Con Receta'; selectedId = 'Crecetas'; open = false"
-                            class="px-4 py-3 hover:bg-violet-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
-                            <span class="font-medium group-hover:text-violet-700">Con Receta</span>
-                            <span x-show="selectedId == 'Crecetas'" class="text-violet-600">
+                        <div @click="selectedName = 'Con Recipe'; selectedId = 'Crecetas'; open = false"
+                            class="px-4 py-3 hover:bg-emerald-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
+                            <span class="font-medium group-hover:text-emerald-700">Con Recipe</span>
+                            <span x-show="selectedId == 'Crecetas'" class="text-emerald-600">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M5 13l4 4L19 7" />
@@ -130,9 +130,9 @@
                             </span>
                         </div>
                         <div @click="selectedName = 'Más Recientes'; selectedId = 'Marecientes'; open = false"
-                            class="px-4 py-3 hover:bg-violet-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
-                            <span class="font-medium group-hover:text-violet-700">Más Recientes</span>
-                            <span x-show="selectedId == 'Marecientes'" class="text-violet-600">
+                            class="px-4 py-3 hover:bg-emerald-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
+                            <span class="font-medium group-hover:text-emerald-700">Más Recientes</span>
+                            <span x-show="selectedId == 'Marecientes'" class="text-emerald-600">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M5 13l4 4L19 7" />
@@ -140,9 +140,9 @@
                             </span>
                         </div>
                         <div @click="selectedName = 'Menos Recientes (Antiguas)'; selectedId = 'Merecientes'; open = false"
-                            class="px-4 py-3 hover:bg-violet-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
-                            <span class="font-medium group-hover:text-violet-700">Menos Recientes (Antiguas)</span>
-                            <span x-show="selectedId == 'Merecientes'" class="text-violet-600">
+                            class="px-4 py-3 hover:bg-emerald-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
+                            <span class="font-medium group-hover:text-emerald-700">Menos Recientes (Antiguas)</span>
+                            <span x-show="selectedId == 'Merecientes'" class="text-emerald-600">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M5 13l4 4L19 7" />

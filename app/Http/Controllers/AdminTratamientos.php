@@ -6,8 +6,6 @@ use Illuminate\Http\Request;
 use App\Models\Tratamiento;
 use App\Models\cita;
 use App\Models\vacuna;
-use App\Mail\alertaTratamiento;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 
 class AdminTratamientos extends Controller
@@ -46,15 +44,12 @@ class AdminTratamientos extends Controller
             'estado' => 'required|in:En proceso,Finalizado',
         ]);
 
-        
-        if ($validator->fails()) {
-            return redirect()->route('error')->with('error', 'Tal parece que hay errores en los datos ingresados');
+        try {
+            Tratamiento::create($request->all());
+            return redirect()->back()->with('success', 'Tratamiento guardado correctamente');
+        } catch (\Exception $e) {
+            return redirect()->route('error', 'Tal parece que hay errores en los datos ingresados');
         }
-
-        $tratamiento = Tratamiento::create($request->all());
-        
-        Mail::to($tratamiento->cita->owner->correo)->send(new alertaTratamiento($tratamiento));
-        return redirect()->back()->with('success', 'Tratamiento creado correctamente');
     }
 
     public function edit($id)

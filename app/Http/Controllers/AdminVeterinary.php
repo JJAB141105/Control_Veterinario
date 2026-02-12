@@ -6,14 +6,14 @@ use Illuminate\Http\Request;
 use App\Models\Veterinary;
 use App\Models\Owner;
 use App\Models\Cita;
-use App\Mail\BienvenidaVeterinary;
-use Illuminate\Support\Facades\Mail;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\VeterinaryExport;
 use App\Models\Tuition;
 use App\Models\Specialty;
 use Illuminate\Support\Facades\Validator;
+use App\Mail\BienvenidaVeterinary;
+use Illuminate\Support\Facades\Mail;
 
 class AdminVeterinary extends Controller
 {
@@ -103,9 +103,7 @@ class AdminVeterinary extends Controller
         $veterinary->MPPS = $request->MPPS;
         $veterinary->especialidad_id = $request->especialidad_id;
         $veterinary->save();
-
         Mail::to($veterinary->correo)->send(new BienvenidaVeterinary($veterinary, $request->password));
-        
         return redirect()->route('user');
     }
     public function exportarExcelVeterinary()

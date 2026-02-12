@@ -148,7 +148,7 @@ new class extends Component {
         </div>
 
         <div class="mt-6">
-            {{ $citas->links() }}
+            {{ $citas->links('pagination::pagination') }}
         </div>
     @endif
 </div>

@@ -69,23 +69,27 @@
 
                     <div>
                         <x-lable-text label="Fecha" for="fecha" name="fecha" type="date" id="fecha"
-                            value="{{ $cita->fecha }}" required class="teal" />
+                            value="{{ $cita->fecha }}" required class="teal" min="{{ date('Y-m-d') }}" />
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <x-lable-text label="Entrada" for="hora_entrada" name="hora_entrada" type="time"
-                                id="hora_entrada" value="{{ $cita->hora_entrada }}" required class="teal" />
+                                id="hora_entrada" value="{{ $cita->hora_entrada }}" required class="teal"
+                                step="900" min="06:00" max="18:00" />
                         </div>
                         <div>
                             <x-lable-text label="Salida" for="hora_salida" name="hora_salida" type="time"
-                                id="hora_salida" value="{{ $cita->hora_salida }}" required class="teal" />
+                                id="hora_salida" value="{{ $cita->hora_salida }}" required class="teal"
+                                step="900" min="06:00" max="18:00" />
                         </div>
                     </div>
 
                     <div class="col-span-1 md:col-span-2">
-                        <x-lable-text label="Motivo de la Cita" for="motivo" name="motivo" id="motivo"
-                            value="{{ $cita->motivo }}" required class="teal" />
+                        <label for="motivo" class="block text-sm font-semibold text-gray-700 mb-2">Motivo de
+                            Consulta</label>
+                        <textarea name="motivo" id="motivo" rows="3" required
+                            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">{{ $cita->motivo }}</textarea>
                     </div>
 
                     <div class="col-span-1 md:col-span-2">

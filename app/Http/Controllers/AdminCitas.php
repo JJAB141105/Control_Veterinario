@@ -7,10 +7,10 @@ use Illuminate\Http\Request;
 use App\Models\cita;
 use App\Models\Veterinary;
 use App\Models\pet;
-use App\Mail\editCita;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+use App\Mail\editCita;
+use Illuminate\Support\Facades\Mail;
 
 class AdminCitas extends Controller
 {
@@ -47,7 +47,7 @@ class AdminCitas extends Controller
             'hora_salida' => 'required',
             'motivo' => 'required',
             'estado' => 'required',
-            'recipe_medico' => 'nullable',
+            'recipe_medico' => 'required',
         ]);
         if ($validator->fails()) {
             return redirect()->route('error')->with('error', 'Tal parece que hay errores en los datos ingresados');
@@ -59,15 +59,13 @@ class AdminCitas extends Controller
         $cita->hora_entrada = $request->hora_entrada;
         $cita->hora_salida = $request->hora_salida;
         $cita->motivo = $request->motivo;
-
+        $cita->estado = $request->estado;
         if ($cita->estado != $request->estado) {
             $cita->estado = $request->estado;
             Mail::to($cita->pet->owner->correo)->send(new editCita($cita));
-        }
-        else {
+        } else {
             $cita->estado = $request->estado;
         }
-
         if ($request->hasFile('recipe_medico')) {
             $archivo = $request->file('recipe_medico');
             $nombreOriginal = $archivo->getClientOriginalName();

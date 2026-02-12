@@ -1,4 +1,4 @@
-<x-dashowner>
+<x-dashownerjs>
     <section class="flex flex-col items-center justify-center p-4 gap-8 md:p-8 w-full">
 
         <div
@@ -63,4 +63,4 @@
             });
         });
     </script>
-</x-dashowner>
+</x-dashownerjs>

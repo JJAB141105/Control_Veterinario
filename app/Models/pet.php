@@ -13,6 +13,19 @@ class pet extends Model
 
     protected $table = 'pets';
 
+    protected $fillable = [
+        'owner_id',
+        'nombre',
+        'edad',
+        'genero',
+        'especie_id',
+        'raza',
+        'peso',
+        'altura',
+        'padecimiento',
+        'fecha_nacimiento',
+    ];
+
     public function owner()
     {
         return $this->belongsTo(Owner::class);

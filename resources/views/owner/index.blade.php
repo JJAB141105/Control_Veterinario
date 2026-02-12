@@ -1,4 +1,4 @@
-<x-dashowner>
+<x-dashownerjs>
     <div class="w-full bg-emerald-50/50 rounded-2xl p-6 mb-8 border border-emerald-100">
         <div class="flex flex-col items-center text-center">
             <h1 class="text-2xl lg:text-3xl font-bold text-emerald-950 mb-2">
@@ -62,7 +62,17 @@
 
             <div class="bg-white border border-gray-100 shadow-lg shadow-emerald-100/50 rounded-2xl overflow-hidden">
                 @include('partials.Owner.OwnerCitasIndex', ['citas' => $citas])
+
+                <div class="mt-4">
+                    <a href="{{ route('citasOwner') }}"
+                        class="group w-full border-2 border-dashed border-emerald-200 rounded-xl p-3 flex items-center justify-center gap-2 text-emerald-600 hover:bg-emerald-50 hover:border-emerald-400 transition-all duration-300">
+                        <div class="bg-emerald-100 p-1.5 rounded-full group-hover:scale-110 transition-transform">
+                            <x-svg type="plus" color="emerald" />
+                        </div>
+                        <span class="text-sm font-bold">Registrar nueva cita</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
-</x-dashowner>
+</x-dashownerjs>

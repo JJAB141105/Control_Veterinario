@@ -81,7 +81,8 @@
                      <div>
                          <label for="fecha" class="block text-sm font-semibold text-gray-700 mb-2">Fecha</label>
                          <input type="date" name="fecha" id="fecha" value="{{ $cita->fecha }}" required
-                             class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+                             min="{{ date('Y-m-d') }}"
+                             class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all cursor-pointer">
                      </div>
 
                      <div class="grid grid-cols-2 gap-4">
@@ -89,23 +90,23 @@
                              <label for="hora_entrada"
                                  class="block text-sm font-semibold text-gray-700 mb-2">Entrada</label>
                              <input type="time" name="hora_entrada" id="hora_entrada"
-                                 value="{{ $cita->hora_entrada }}" required
-                                 class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+                                 value="{{ $cita->hora_entrada }}" required step="900" min="06:00" max="18:00"
+                                 class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all cursor-pointer">
                          </div>
                          <div>
                              <label for="hora_salida"
                                  class="block text-sm font-semibold text-gray-700 mb-2">Salida</label>
                              <input type="time" name="hora_salida" id="hora_salida" value="{{ $cita->hora_salida }}"
-                                 required
-                                 class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+                                 required step="900" min="06:00" max="18:00"
+                                 class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all cursor-pointer">
                          </div>
                      </div>
 
                      <div class="col-span-1 md:col-span-2">
-                         <label for="motivo" class="block text-sm font-semibold text-gray-700 mb-2">Motivo de la
-                             Cita</label>
-                         <input type="text" name="motivo" id="motivo" value="{{ $cita->motivo }}" required
-                             class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+                         <label for="motivo" class="block text-sm font-semibold text-gray-700 mb-2">Motivo de
+                             Consulta</label>
+                         <textarea name="motivo" id="motivo" rows="3" required
+                             class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">{{ $cita->motivo }}</textarea>
                      </div>
 
                      <div class="col-span-1 md:col-span-2">

@@ -10,14 +10,18 @@ use App\Http\Controllers\AdminTratamientos;
 use App\Http\Controllers\StatisticsController;
 use App\Http\Controllers\AdminPet;
 
-Route::middleware(['auth'])->prefix('admin')->group(function () {
-    Route::get('', [Admin::class, 'index'])->name('admin');
-
-    Route::get('acount', [Admin::class, 'acount'])->name('acount');
+Route::middleware(['auth:web,veterinary'])->prefix('admin')->group(function () {
 
     Route::get('estadisticas', [StatisticsController::class, 'statistics'])->name('admin.statistics');
 
     Route::get('estadisticas/species', [StatisticsController::class, 'species'])->name('admin.statistics.species');
+});
+
+
+Route::middleware(['auth'])->prefix('admin')->group(function () {
+    Route::get('', [Admin::class, 'index'])->name('admin');
+
+    Route::get('acount', [Admin::class, 'acount'])->name('acount');
 
 
 

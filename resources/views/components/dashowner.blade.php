@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -103,8 +104,6 @@
                     <a href="{{ route('citasOwner') }}"
                         class="px-4 py-2 rounded-lg hover:bg-emerald-50 text-gray-700 hover:text-emerald-600 font-medium">Mis
                         Citas</a>
-                    <a href="#"
-                        class="px-4 py-2 rounded-lg hover:bg-emerald-50 text-gray-700 hover:text-emerald-600 font-medium">Configuración</a>
                     <div class="border-t border-gray-100 my-2"></div>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

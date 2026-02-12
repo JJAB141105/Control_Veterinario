@@ -3,7 +3,6 @@
 
         <div class="flex items-center bg-white rounded-full shadow-sm border border-gray-200 p-1 gap-1">
 
-            {{-- 1. BOTÓN ANTERIOR --}}
             @if ($paginator->onFirstPage())
                 <span class="relative inline-flex items-center px-2 py-2 text-gray-300 cursor-default rounded-full"
                     aria-disabled="true">
@@ -24,21 +23,14 @@
                 </button>
             @endif
 
-            {{-- 
-               2. LOGICA MANUAL PARA REDUCIR ELEMENTOS 
-               Calculamos solo 1 página antes y 1 página después de la actual.
-            --}}
             @php
                 $start = max($paginator->currentPage() - 1, 1);
                 $end = min($paginator->currentPage() + 1, $paginator->lastPage());
             @endphp
 
-            {{-- Si hay muchas páginas antes, mostramos puntos compactos --}}
             @if ($start > 1)
                 <span class="text-gray-400 text-xs px-1">..</span>
             @endif
-
-            {{-- Bucle manual de números --}}
             @foreach (range($start, $end) as $page)
                 @if ($page == $paginator->currentPage())
                     <span aria-current="page">
@@ -55,12 +47,9 @@
                 @endif
             @endforeach
 
-            {{-- Si hay muchas páginas después, mostramos puntos compactos --}}
             @if ($end < $paginator->lastPage())
                 <span class="text-gray-400 text-xs px-1">..</span>
             @endif
-
-            {{-- 3. BOTÓN SIGUIENTE --}}
             @if ($paginator->hasMorePages())
                 <button type="button" wire:click="nextPage" rel="next"
                     class="relative inline-flex items-center px-2 py-2 text-gray-500 hover:bg-gray-100 hover:text-violet-600 rounded-full transition duration-150 ease-in-out focus:outline-none">

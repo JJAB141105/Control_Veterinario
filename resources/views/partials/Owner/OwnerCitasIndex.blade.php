@@ -6,15 +6,12 @@
     @foreach ($citas as $cita)
         <div class="p-5 border-b border-gray-100 hover:bg-emerald-50/30 transition-colors duration-200 last:border-0">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-
-                {{-- Bloque Izquierdo: Fecha e Info --}}
                 <div class="flex gap-5 items-start">
-                    {{-- Caja de Fecha Estilizada --}}
                     @php
                         $colorFecha = match ($cita->estado) {
                             'Atendida' => 'bg-emerald-100 text-emerald-700',
                             'Cancelada' => 'bg-red-50 text-red-600',
-                            default => 'bg-orange-50 text-orange-600', // Pendiente
+                            default => 'bg-orange-50 text-orange-600',
                         };
                     @endphp
 

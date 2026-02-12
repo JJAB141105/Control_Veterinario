@@ -34,3 +34,9 @@
         @endif
         </{{ $canView ? 'a' : 'div' }}>
 @endforeach
+
+@if ($mascotas instanceof \Illuminate\Pagination\LengthAwarePaginator)
+    <div class="mt-4">
+        {{ $mascotas->links('vendor.pagination.pagination') }}
+    </div>
+@endif

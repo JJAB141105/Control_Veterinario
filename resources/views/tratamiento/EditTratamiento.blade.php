@@ -43,7 +43,8 @@
                     <div>
                         <x-lable-text label="Fecha de Inicio" for="fecha_inicio" id="fecha_inicio" class="red"
                             type="date" name="fecha_inicio"
-                            value="{{ old('fecha_inicio', $tratamiento->fecha_inicio) }}" required />
+                            value="{{ old('fecha_inicio', $tratamiento->fecha_inicio) }}" required
+                            min="{{ date('Y-m-d') }}" />
                     </div>
 
                     <div>
@@ -115,3 +116,52 @@
         </div>
     </div>
 </x-dashadmin>
+
+<script>
+    (function() {
+        const input = document.getElementById('descripcion');
+        const input2 = document.getElementById('enfermedad');
+        const fechaInicio = document.getElementById('fecha_inicio');
+        const fechaFin = document.getElementById('fecha_fin');
+
+        const sanitize = (value) => value.replace(/[^\p{L} \-']/gu, '');
+
+        if (input) {
+            input.addEventListener('input', (e) => {
+                const sanitized = sanitize(e.target.value);
+                if (sanitized !== e.target.value) {
+                    e.target.value = sanitized;
+                    e.target.dispatchEvent(new Event('input', {
+                        bubbles: true
+                    }));
+                }
+            });
+        }
+
+        if (input2) {
+            input2.addEventListener('input', (e) => {
+                const sanitized = sanitize(e.target.value);
+                if (sanitized !== e.target.value) {
+                    e.target.value = sanitized;
+                    e.target.dispatchEvent(new Event('input', {
+                        bubbles: true
+                    }));
+                }
+            });
+        }
+
+        if (fechaInicio && fechaFin) {
+            // Set initial min for fecha_fin
+            if (fechaInicio.value) {
+                fechaFin.min = fechaInicio.value;
+            }
+
+            fechaInicio.addEventListener('change', function() {
+                fechaFin.min = this.value;
+                if (fechaFin.value && fechaFin.value < this.value) {
+                    fechaFin.value = this.value;
+                }
+            });
+        }
+    })();
+</script>

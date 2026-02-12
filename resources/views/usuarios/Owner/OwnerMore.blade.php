@@ -69,8 +69,8 @@
                     <h1 class="text-2xl font-bold text-gray-800">Mascotas</h1>
                     <p class="text-sm text-gray-500 mt-1">Mascotas registradas por {{ $owner->nombre }}.</p>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    @include('partials.Pet.PetList', ['mascotas' => $mascotas])
+                <div class="w-full">
+                    <livewire:pet-listadmin :owner-id="$owner->id" />
                 </div>
             </div>
             <div class="mt-6">
@@ -78,76 +78,10 @@
                     <h1 class="text-2xl font-bold text-gray-800">Citas</h1>
                     <p class="text-sm text-gray-500 mt-1">Citas agenddas por {{ $owner->nombre }}.</p>
                 </div>
+                <div class="w-full">
+                    <livewire:owner-citasadmin :owner-id="$owner->id" />
+                </div>
 
-                @if ($citas->count() > 0)
-                    <div class="overflow-x-auto rounded-xl border border-emerald-100 shadow-sm w-auto">
-                        <table class="w-full text-center min-w border-collapse">
-                            <thead class="bg-emerald-600 text-white">
-                                <tr>
-                                    <th class="py-4 px-3 font-semibold whitespace-nowrap text-sm hidden md:table-cell">
-                                        Mascota</th>
-                                    <th class="py-4 px-3 font-semibold whitespace-nowrap text-sm">Veterinario</th>
-                                    <th class="py-4 px-3 font-semibold whitespace-nowrap text-sm hidden md:table-cell">
-                                        Fecha</th>
-                                    <th class="py-4 px-3 font-semibold whitespace-nowrap text-sm">Estado</th>
-                                    <th class="py-4 px-3 font-semibold whitespace-nowrap text-sm">Acciones</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-emerald-50 bg-white">
-                                @foreach ($citas as $item)
-                                    <tr class="hover:bg-emerald-50 transition-colors">
-                                        <td
-                                            class="py-3 px-2 text-gray-700 whitespace-nowrap text-sm font-medium hidden md:table-cell">
-                                            {{ $item->pet->nombre ?? $item->id_pet }}
-                                        </td>
-                                        <td class="py-3 px-3 text-gray-700 whitespace-nowrap text-sm">
-                                            {{ $item->veterinary->nombre }} {{ $item->veterinary->apellido }}
-                                            <div class="md:hidden flex flex-col mt-1 space-y-0.5">
-                                                <span
-                                                    class="text-xs text-emerald-600 font-semibold flex items-center gap-1">{{ $item->pet->nombre }}</span>
-                                                <span class="text-xs text-gray-400 flex items-center gap-1">
-                                                    {{ \Carbon\Carbon::parse($item->fecha)->format('d/m/Y') }}
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td class="py-3 px-3 text-sm whitespace-nowrap hidden md:table-cell">
-                                            <span
-                                                class="bg-gray-100 px-3 py-1 rounded text-gray-600 border border-gray-200">
-                                                {{ \Carbon\Carbon::parse($item->fecha)->format('d/m/Y') }}
-                                            </span>
-                                        </td>
-                                        <td class="py-3 px-3 text-sm whitespace-nowrap">
-                                            @if ($item->estado == 'Pendiente')
-                                                <span
-                                                    class="bg-orange-100 text-orange-700 py-1 px-3 rounded-full text-xs font-bold border border-orange-200">Pendiente</span>
-                                            @elseif ($item->estado == 'Atendida')
-                                                <span
-                                                    class="bg-emerald-100 text-emerald-700 py-1 px-3 rounded-full text-xs font-bold border border-emerald-200">Atendida</span>
-                                            @elseif ($item->estado == 'Cancelada')
-                                                <span
-                                                    class="bg-red-100 text-red-700 py-1 px-3 rounded-full text-xs font-bold border border-red-200">Cancelada</span>
-                                            @endif
-                                        </td>
-                                        <td class="py-3 px-3 whitespace-nowrap">
-                                            <div
-                                                class="flex md:flex-row flex-col justify-center md:scale-100 scale-120">
-                                                <x-btn-edti-delt :edit-route="route('citas.editCita', $item->id)" />
-                                                <x-btn-edti-delt :download-route="route('downloadCitaPdf', $item->id)" />
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="mt-8 px-4">
-                        {{ $citas->links('pagination::pagination') }}
-                    </div>
-                @else
-                    <x-mensaje-defoult type="emerald">
-                        Citas
-                    </x-mensaje-defoult>
-                @endif
             </div>
             <div class="flex flex-col-reverse md:flex-row items-center gap-3 pt-4 border-t border-gray-100 mt-6">
                 <x-btn-simple href="{{ route('user') }}" type="slate">

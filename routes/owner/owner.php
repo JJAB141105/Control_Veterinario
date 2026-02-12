@@ -15,6 +15,9 @@ Route::middleware(['auth:owner'])->prefix('/owner')->group(function () {
 
     Route::get('', [ownerController::class, 'index'])->name('owner');
     Route::get('/acount', [ownerController::class, 'acountOwner'])->name('acountOwner');
+    Route::delete('/delete/{id}', [ownerController::class, 'destroy'])->name('destroyOwner');
+    Route::get('/edit/{id}', [ownerController::class, 'edit'])->name('editOwner');
+    Route::put('/update/{id}', [ownerController::class, 'update'])->name('updateOwnerOwner');
 
 
     // -- citas -- //

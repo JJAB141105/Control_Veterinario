@@ -7,11 +7,11 @@ use App\Models\Pet;
 use App\Models\cita;
 use App\Models\Owner;
 use App\Models\Veterinary;
-use App\Mail\BienvenidaOwner;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Validator;
+use App\Mail\BienvenidaOwner;
+use Illuminate\Support\Facades\Mail;
 
 class AdminOwner extends Controller
 {
@@ -24,7 +24,7 @@ class AdminOwner extends Controller
     public function ownerMore($owner)
     {
         $owner = Owner::find($owner);
-        $mascotas = Pet::where('owner_id', $owner->id)->get();
+        $mascotas = Pet::where('owner_id', $owner->id)->paginate(6);
         $citas = cita::where('id_owner', $owner->id)->latest()->paginate(4);
         return view('usuarios.Owner.OwnerMore', compact('owner', 'mascotas', 'citas'));
     }
@@ -43,14 +43,12 @@ class AdminOwner extends Controller
             ->first();
 
         $validator = Validator::make($request->all(), [
-            'id_pet' => 'required',
-            'id_veterinary' => 'required',
-            'fecha' => 'required',
-            'hora_entrada' => 'required',
-            'hora_salida' => 'required',
-            'motivo' => 'required',
-            'estado' => 'required',
-            'recipe_medico' => 'required',
+            'nombre' => 'required',
+            'apellido' => 'required',
+            'cedula' => 'required',
+            'telefono' => 'required',
+            'correo' => 'required',
+            'direccion' => 'required',
         ]);
 
         if ($ownerExists || $vetExists || $validator->fails()) {
@@ -63,6 +61,11 @@ class AdminOwner extends Controller
         $owner->telefono = $request->telefono;
         $owner->correo = $request->correo;
         $owner->direccion = $request->direccion;
+        if ($request->password) {
+            $owner->password = Hash::make($request->password);
+        } else {
+            $owner->password = $owner->password;
+        }
         $owner->save();
         return redirect()->route('user');
     }
@@ -97,7 +100,6 @@ class AdminOwner extends Controller
         $owner->save();
 
         Mail::to($owner->correo)->send(new BienvenidaOwner($owner, $request->password));
-
         return redirect()->route('user');
     }
 }
