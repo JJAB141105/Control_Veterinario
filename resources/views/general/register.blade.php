@@ -160,7 +160,7 @@
                     class="w-full bg-emerald-500 text-white py-3 px-4 rounded-lg hover:bg-emerald-600 
                         focus:outline-none focus:ring-4 focus:ring-emerald-200 mb-6 
                         font-bold text-lg shadow-md transition-all duration-300">
-                    Registrarse e ingresar
+                    Registrarse
                 </button>
                 <div class="text-center text-sm text-gray-600">
                     <p>¿Ya tienes cuenta?

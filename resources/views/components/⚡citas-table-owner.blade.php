@@ -128,7 +128,12 @@ new class extends Component {
                             </td>
                             <td class="py-3 px-4 whitespace-nowrap">
                                 <div class="flex justify-center items-center gap-2">
-                                    <x-btn-edti-delt :edit-route="route('editCitaOwner', $item->id)" :download-route="route('downloadCitaPdf', $item->id)" />
+                                    @if ($item->estado == 'Pendiente')
+                                        <x-btn-edti-delt :edit-route="route('editCitaOwner', $item->id)" />
+                                    @else
+                                        <x-btn-edti-delt :view-route="route('CitaMoreOwner', $item->id)" />
+                                    @endif
+                                    <x-btn-edti-delt :download-route="route('downloadCitaPdf', $item->id)" />
                                     <button type="button"
                                         class="text-gray-500 hover:text-red-600 hover:bg-red-50 p-2 rounded-full transition"
                                         title="Eliminar"
@@ -151,4 +156,6 @@ new class extends Component {
             {{ $citas->links('pagination::pagination') }}
         </div>
     @endif
+    <x-mensaje-instruc color="emerald"
+        mensaje="El estado puede ser alterado por el veterinario antes de la consulta"></x-mensaje-instruc>
 </div>

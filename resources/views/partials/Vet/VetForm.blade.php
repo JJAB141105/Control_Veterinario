@@ -155,7 +155,6 @@
                     type="password" name="password" id="passwordImput" class="sky" required="true"
                     pattern=".{8,20}" />
             </div>
-
         </div>
         <x-mensaje-instruc color="sky" mensaje="Puede agregar mas especialidades en configuraciones" />
         

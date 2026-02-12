@@ -127,9 +127,9 @@
                     <a href="{{ route('citas') }}"
                         class="flex items-center space-x-3 py-2.5 px-4 text-sm font-medium rounded-lg transition-all duration-200 
                     {{ request()->routeIs('citas') || request()->routeIs('citas.*')
-                        ? 'bg-gray-800 text-white border-l-4 border-indigo-500'
+                        ? 'bg-gray-800 text-white border-l-4 border-teal-500'
                         : 'text-gray-400 hover:bg-gray-800 hover:text-white border-l-4 border-transparent' }}">
-                        <svg class="w-5 h-5 flex-shrink-0 {{ request()->routeIs('citas') || request()->routeIs('citas.*') ? 'text-indigo-500' : 'text-gray-500 group-hover:text-indigo-500' }}"
+                        <svg class="w-5 h-5 flex-shrink-0 {{ request()->routeIs('citas') || request()->routeIs('citas.*') ? 'text-teal-500' : 'text-gray-500 group-hover:text-teal-500' }}"
                             fill="currentColor" viewBox="0 0 24 24">
                             <path
                                 d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-7-2h2v-3h3v-2h-3v-3h-2v3H9v2h3z" />
@@ -182,9 +182,9 @@
                     <a href="{{ route('veterinary.citas') }}"
                         class="flex items-center space-x-3 py-2.5 px-4 text-sm font-medium rounded-lg transition-all duration-200 
                     {{ request()->routeIs('veterinary.citas') || request()->routeIs('veterinary.citas.*')
-                        ? 'bg-gray-800 text-white border-l-4 border-indigo-500'
+                        ? 'bg-gray-800 text-white border-l-4 border-teal-500'
                         : 'text-gray-400 hover:bg-gray-800 hover:text-white border-l-4 border-transparent' }}">
-                        <svg class="w-5 h-5 flex-shrink-0 {{ request()->routeIs('veterinary.citas') || request()->routeIs('veterinary.citas.*') ? 'text-indigo-500' : 'text-gray-500 group-hover:text-indigo-500' }}"
+                        <svg class="w-5 h-5 flex-shrink-0 {{ request()->routeIs('veterinary.citas') || request()->routeIs('veterinary.citas.*') ? 'text-teal-500' : 'text-gray-500 group-hover:text-teal-500' }}"
                             fill="currentColor" viewBox="0 0 24 24">
                             <path
                                 d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-7-2h2v-3h3v-2h-3v-3h-2v3H9v2h3z" />
