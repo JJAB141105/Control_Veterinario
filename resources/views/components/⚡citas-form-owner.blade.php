@@ -29,6 +29,10 @@ new class extends Component {
     }
     public function save()
     {
+        $citasAgendadas = Cita::whereDate('fecha', $this->fecha)->where('estado', '!=', 'Cancelada')->count();
+        if ($citasAgendadas >= 8) {
+            return redirect()->route('general.error')->with('error', 'Lo sentimos, Este dia ya se encuentra agendado');
+        }
         $this->validate([
             'id_pet' => 'required|exists:pets,id',
             'id_veterinary' => 'required|exists:veterinary,id',
@@ -69,8 +73,11 @@ new class extends Component {
     <form wire:submit="save" class="space-y-6" novalidate>
         @csrf
 
+        <div class="w-full">
+            <x-mensaje-instruc color="emerald"
+                mensaje="Si sale un error de que ya hay citas agendadas en esa fecha, es porque se alcanzo el maximo de citas por dia"></x-mensaje-instruc>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
             <div class="md:col-span-2">
                 <label for="pet_id" class="block text-sm font-semibold text-gray-700 mb-2">Mascota</label>
                 <div x-data="{ open: false, selectedName: 'Seleccione una opción', selectedId: @entangle('id_pet') }" class="relative" @click.outside="open = false">

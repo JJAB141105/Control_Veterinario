@@ -33,18 +33,19 @@
 
                 <div class="col-span-1">
                     <x-lable-text label="Mascota" for="mascota" type="text" name="mascota" id="mascota"
-                        class="emerald w-full" value="{{ $cita->pet->nombre }}" readonly />
+                        class="emerald w-full" value="{{ $cita->pet->nombre }}" class="emerald" readonly />
                 </div>
 
                 <div class="col-span-1">
                     <x-lable-text label="Veterinario" for="veterinario" type="text" name="veterinario"
-                        id="veterinario" class="emerald w-full" value="{{ $cita->veterinary->nombre }}" readonly />
+                        id="veterinario" class="emerald w-full" value="{{ $cita->veterinary->nombre }}" class="emerald"
+                        readonly />
                 </div>
 
                 <div class="col-span-1">
                     <x-lable-text label="Fecha" for="fecha" type="text" name="fecha" id="fecha"
                         class="emerald w-full" value="{{ \Carbon\Carbon::parse($cita->fecha)->format('d/m/Y') }}"
-                        readonly />
+                        class="emerald" readonly />
                 </div>
 
                 <div class="col-span-1">
@@ -64,7 +65,7 @@
                 </div>
                 <div class="col-span-1">
                     <x-lable-text label="Motivo de consulta" for="motivo" type="text" name="motivo" id="motivo"
-                        class="emerald w-full" value="{{ $cita->motivo }}" readonly />
+                        class="emerald w-full" value="{{ $cita->motivo }}" class="emerald" readonly />
                 </div>
                 <div class="col-span-1">
                     <p class="block font-medium text-sm text-gray-700 mb-1">Récipe</p>
@@ -82,7 +83,7 @@
                         </a>
                     @else
                         <x-lable-text label="" for="recipe" type="text" name="recipe" id="recipe"
-                            class="emerald w-full" value="Sin prescripción registrada" readonly />
+                            class="emerald w-full" value="Sin prescripción registrada" class="emerald" readonly />
                     @endif
                 </div>
 
@@ -90,7 +91,7 @@
 
             <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-100 mt-8">
                 <div class="w-full sm:w-auto">
-                    <x-btn-simple href="{{ url()->previous() }}" type="slate">
+                    <x-btn-simple href="{{ route('citasOwner') }}" type="slate">
                         Regresar
                     </x-btn-simple>
                 </div>
@@ -99,9 +100,11 @@
                         Descargar PDF
                     </x-btn-simple>
 
-                    <x-btn-simple href="{{ route('editCitaOwner', $cita->id) }}" type="emerald">
-                        Editar Cita
-                    </x-btn-simple>
+                    @if ($cita->estado == 'Pendiente')
+                        <x-btn-simple href="{{ route('editCitaOwner', $cita->id) }}" type="emerald">
+                            Editar Cita
+                        </x-btn-simple>
+                    @endif
                 </div>
             </div>
 
