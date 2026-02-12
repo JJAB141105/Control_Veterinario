@@ -13,19 +13,50 @@
             <form method="GET" action="{{ route('admin.statistics') }}"
                 class="flex items-center bg-gray-50 px-3 py-1 rounded-lg">
                 <label for="year" class="mr-2 text-sm font-medium text-gray-600">Año:</label>
-                <select id="year" name="year" onchange="this.form.submit()"
-                    class="bg-transparent text-sm font-semibold focus:outline-none cursor-pointer">
-                    @if (isset($years) && count($years) > 0)
-                        @foreach ($years as $year)
-                            <option value="{{ $year }}"
-                                {{ isset($selectedYear) && $selectedYear == $year ? 'selected' : '' }}>
-                                {{ $year }}
-                            </option>
-                        @endforeach
-                    @else
-                        <option value="{{ date('Y') }}">{{ date('Y') }}</option>
-                    @endif
-                </select>
+                <div x-data="{
+                    open: false,
+                    selectedId: '{{ $selectedYear ?? date('Y') }}',
+                    selectedName: '{{ $selectedYear ?? date('Y') }}'
+                }" class="relative" @click.outside="open = false">
+                    <input type="hidden" name="year" x-model="selectedId">
+                    <button type="button" @click="open = !open"
+                        class="flex items-center gap-2 bg-transparent text-sm font-semibold focus:outline-none cursor-pointer text-gray-700 hover:text-amber-600 transition-colors">
+                        <span x-text="selectedName"></span>
+                        <svg class="w-4 h-4 transition-transform duration-200" :class="{ 'rotate-180': open }"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <div x-show="open" x-transition:enter="transition ease-out duration-200"
+                        x-transition:enter-start="opacity-0 translate-y-1"
+                        x-transition:enter-end="opacity-100 translate-y-0"
+                        x-transition:leave="transition ease-in duration-150"
+                        x-transition:leave-start="opacity-100 translate-y-0"
+                        x-transition:leave-end="opacity-0 translate-y-1"
+                        class="absolute right-0 z-50 w-24 mt-2 bg-white border border-gray-100 rounded-xl shadow-xl max-h-60 overflow-y-auto ring-1 ring-black ring-opacity-5"
+                        style="display: none;">
+                        <div class="py-1">
+                            @if (isset($years) && count($years) > 0)
+                                @foreach ($years as $year)
+                                    <div @click="selectedId = '{{ $year }}'; selectedName = '{{ $year }}'; open = false; $nextTick(() => { $el.closest('form').submit() })"
+                                        class="px-4 py-2 hover:bg-amber-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
+                                        <span class="font-medium group-hover:text-amber-700">{{ $year }}</span>
+                                        <span x-show="selectedId == '{{ $year }}'" class="text-amber-600">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </span>
+                                    </div>
+                                @endforeach
+                            @else
+                                <div class="px-4 py-2 text-gray-500">{{ date('Y') }}</div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
             </form>
         </div>
 
