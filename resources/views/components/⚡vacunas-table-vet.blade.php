@@ -45,7 +45,7 @@ new class extends Component {
 };
 ?>
 
-<div class="border-4 border-violet-100 hover:border-violet-300 transition ease-in-out duration-300 shadow-xl shadow-violet-100 rounded-xl p-1 h-full w-full overflow-x-auto">
+<div class="border-4 border-violet-100 hover:border-violet-300 transition ease-in-out duration-300 shadow-xl shadow-violet-100 rounded-xl p-1 h-full w-full overflow-x-auto resize-none">
 
     @include('partials.Vacuna.VacunaFilter')
 
