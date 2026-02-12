@@ -45,19 +45,24 @@ class AdminVeterinary extends Controller
             ->orWhere('correo', $request->correo)
             ->first();
 
-        $validator = Validator::make($request->all(), [
-            'id_pet' => 'required',
-            'id_veterinary' => 'required',
-            'fecha' => 'required',
-            'hora_entrada' => 'required',
-            'hora_salida' => 'required',
-            'motivo' => 'required',
-            'estado' => 'required',
-            'recipe_medico' => 'required',
-        ]);
+        if ($veterinary->isDirty()) {
+            $validator = Validator::make($request->all(), [
+                'id_pet' => 'required',
+                'id_veterinary' => 'required',
+                'fecha' => 'required',
+                'hora_entrada' => 'required',
+                'hora_salida' => 'required',
+                'motivo' => 'required',
+                'estado' => 'required',
+                'recipe_medico' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return redirect()->route('error')->with('error', 'Los datos del veterinario no son validos');
+            }
+        }
 
-        if ($vetExists || $ownerExists || $validator->fails()) {
-            return redirect()->route('error')->with('error', 'El usuario o veterinario ya se encuentra registrado con esos datos');
+        if ($vetExists || $ownerExists) {
+            return redirect()->route('error')->with('error', 'El veterinario ya se encuentra registrado con esos datos');
         }
         $veterinary->nombre = $request->nombre;
         $veterinary->apellido = $request->apellido;

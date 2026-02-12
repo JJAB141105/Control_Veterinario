@@ -71,7 +71,7 @@
                                  @foreach ($veterinarios as $veterinario)
                                      <option value="{{ $veterinario->id }}"
                                          {{ $cita->id_veterinary == $veterinario->id ? 'selected' : '' }}>
-                                         {{ $veterinario->nombre . ' ' . $veterinario->apellido . ' | ' . $veterinario->especialidad }}
+                                         {{ $veterinario->nombre . ' ' . $veterinario->apellido . ' | ' . $veterinario->specialty->name }}
                                      </option>
                                  @endforeach
                              </select>
@@ -106,7 +106,7 @@
                          <label for="motivo" class="block text-sm font-semibold text-gray-700 mb-2">Motivo de
                              Consulta</label>
                          <textarea name="motivo" id="motivo" rows="3" required
-                             class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">{{ $cita->motivo }}</textarea>
+                             class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none">{{ $cita->motivo }}</textarea>
                      </div>
 
                      <div class="col-span-1 md:col-span-2">
@@ -131,7 +131,7 @@
                  <div class="flex flex-col-reverse md:flex-row items-center gap-3 pt-4 border-t border-gray-100 mt-6">
                      <x-btn-simple href="{{ url()->previous() }}" type="slate"> Regresar </x-btn-simple>
 
-                     <x-btn-simple type="emerald"> Actualizar Cita </x-btn-simple>
+                     <x-btn-simple type="emerald" class="{{ $cita->estado != 'Pendiente' ? 'hidden' : '' }}"> Actualizar Cita </x-btn-simple>
                  </div>
 
              </form>

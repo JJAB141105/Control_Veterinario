@@ -37,23 +37,24 @@ class AdminPet extends Controller
     public function update(Request $request, $id)
     {
         $pet = pet::find($id);
-        $validator = Validator::make($request->all(), [
-            'nombre' => 'required',
-            'edad' => 'required',
-            'genero' => 'required',
-            'raza' => 'required',
-            'peso' => 'required',
-            'altura' => 'required',
-            'padecimiento' => 'required',
-            'fecha_nacimiento' => 'required',
-        ]);
-        if (!$pet || $validator->fails()) {
-            return redirect()->route('error', 'Tal parece que hay errores en los datos ingresados');
+        if ($pet->isDirty()) {
+            $validator = Validator::make($request->all(), [
+                'nombre' => 'required',
+                'edad' => 'required',
+                'genero' => 'required',
+                'raza' => 'required',
+                'peso' => 'required',
+                'altura' => 'required',
+                'padecimiento' => 'required',
+                'fecha_nacimiento' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return redirect()->route('error', 'Tal parece que hay errores en los datos ingresados');
+            }
         }
         $pet->nombre = $request->nombre;
         $pet->edad = $request->edad;
         $pet->genero = $request->genero;
-
         $pet->raza = $request->raza;
         $pet->peso = $request->peso;
         $pet->altura = $request->altura;

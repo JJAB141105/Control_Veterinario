@@ -138,7 +138,7 @@ new class extends Component {
                     <div class="hidden">
                         @foreach ($veterinarios as $veterinario)
                             <span x-ref="pet_{{ $veterinario->id }}">{{ $veterinario->nombre }}
-                                ({{ $veterinario->especialidad->name ?? 'Sin especialidad' }})
+                                ({{ $veterinario->specialty->name ?? 'Sin especialidad' }})
                             </span>
                         @endforeach
                     </div>
@@ -156,7 +156,7 @@ new class extends Component {
                                 <div @click="selectedId = '{{ $veterinario->id }}'; open = false"
                                     class="px-4 py-3 hover:bg-emerald-50 cursor-pointer text-gray-700 transition-colors border-b border-gray-50 last:border-0 flex items-center justify-between group">
                                     <span class="font-medium group-hover:text-emerald-700">{{ $veterinario->nombre }}
-                                        ({{ $veterinario->especialidad->name ?? 'Sin especialidad' }})
+                                        ({{ $veterinario->specialty->name ?? 'Sin especialidad' }})
                                     </span>
                                     <span x-show="selectedId == '{{ $veterinario->id }}'" class="text-emerald-600">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
