@@ -72,7 +72,7 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: true,
-                aspectRatio: 3,
+                aspectRatio: 3.2,
 
                 elements: {
                     bar: {

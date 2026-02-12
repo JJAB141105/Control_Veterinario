@@ -32,7 +32,7 @@
                                 <option value="{{ $cita->id_pet }}" selected>{{ $cita->pet->nombre }}</option>
                             </select>
                             <div
-                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                                class="pointer-events-none absolute right-0 flex items-center px-3 text-gray-500">
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M19 9l-7 7-7-7"></path>
@@ -89,8 +89,25 @@
                         <label for="motivo" class="block text-sm font-semibold text-gray-700 mb-2">Motivo de
                             Consulta</label>
                         <textarea name="motivo" id="motivo" rows="3" required
-                            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">{{ $cita->motivo }}</textarea>
+                            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none">{{ $cita->motivo }}</textarea>
                     </div>
+
+                    <script>
+                        (function() {
+                            const input = document.getElementById('motivo');
+                            if (!input) return;
+
+                            // Permitimos letras Unicode, números, espacios, guion y apóstrofe
+                            const sanitize = (value) => value.replace(/[^\p{L}\p{N} \-']/gu, '');
+
+                            input.addEventListener('input', (e) => {
+                                const sanitized = sanitize(e.target.value);
+                                if (sanitized !== e.target.value) {
+                                    e.target.value = sanitized;
+                                }
+                            });
+                        })();
+                    </script>
 
                     <div class="col-span-1 md:col-span-2">
                         <label for="estado" class="block text-sm font-semibold text-gray-700 mb-2">Estado de la
