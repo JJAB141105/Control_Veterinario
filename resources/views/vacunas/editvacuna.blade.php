@@ -1,5 +1,4 @@
 <x-dashadmin title="Editar Vacuna">
-
     <div class="flex justify-center p-4 ">
 
         <div
@@ -7,8 +6,6 @@
 
             <div class="mb-6 border-b border-gray-100 pb-4">
                 <span class="text-violet-700 text-2xl font-bold">Editar Vacuna</span>
-
-
                 <div class="mt-2">
                     <x-mensaje-instruc mensaje="Pueden agregar mas categorias en Configuraciones" color="violet" />
                 </div>
@@ -127,6 +124,7 @@
             </form>
         </div>
     </div>
+    
     <script>
         (function() {
             const input = document.getElementById('fecha');
