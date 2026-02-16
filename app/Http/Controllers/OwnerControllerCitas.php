@@ -38,16 +38,20 @@ class OwnerControllerCitas extends Controller
             'id_pet' => 'required',
             'id_veterinary' => 'required',
             'fecha' => 'required',
-            'hora_entrada' => 'required',
-            'hora_salida' => 'required',
             'motivo' => 'required',
-            'recipe_medico' => 'required',
+            'recipe_medico' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'hora_entrada' => 'required',
+            'hora_salida' => 'required|after:hora_entrada',
         ]);
-        if ($validator->fails()) {
-            return redirect()->route('general.error')->with('error', 'Tal parece que hay errores en los datos ingresados');
-        }
-        $cita = cita::findOrFail($id);
 
+        if ($validator->fails()) {
+            return back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('error', 'Error de validación: ' . $validator->errors()->first());
+        }
+
+        $cita = cita::findOrFail($id);
         $cita->id_pet = $request->id_pet;
         $cita->id_veterinary = $request->id_veterinary;
         $cita->fecha = $request->fecha;
@@ -58,8 +62,9 @@ class OwnerControllerCitas extends Controller
             $rutaArchivo = $request->file('recipe_medico')->store('recipes', 'public');
             $cita->recipe_medico = $rutaArchivo;
         }
+
         $cita->save();
-        return redirect()->route('citasOwner');
+        return redirect()->route('citasOwner')->with('success', 'Cita actualizada correctamente');
     }
     public function CitaMoreOwner($cita)
     {

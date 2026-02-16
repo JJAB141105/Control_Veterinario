@@ -26,6 +26,10 @@ Route::middleware(['auth:web,veterinary'])->prefix('/veterinary')->group(functio
     Route::get('/tratamientos/{id}/more', [VeterinaryController::class, 'showTratamiento'])->name('veterinary.tratamientos.more');
 
     Route::put('/tratamientos/{id}/update', [VeterinaryController::class, 'updateTratamiento'])->name('veterinary.tratamientos.update');
+
+    Route::get('/veterinary/configuracion', [VeterinaryController::class, 'config'])->name('veterinary.config');
+
+    Route::put('/veterinary/configuracion/update', [VeterinaryController::class, 'updateConfig'])->name('veterinary.update');
 });
 
 Route::middleware(['auth:web,veterinary'])->group(function () {

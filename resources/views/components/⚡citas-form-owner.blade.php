@@ -39,7 +39,7 @@ new class extends Component {
             'fecha' => 'required|date',
             'motivo' => 'required|string|max:255',
             'hora_entrada' => 'required|date_format:H:i',
-            'hora_salida' => 'required|date_format:H:i',
+            'hora_salida' => 'required|date_format:H:i|after:hora_entrada',
             'recipe_medico' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048',
         ]);
         $rutaRecipe = null;
@@ -50,7 +50,7 @@ new class extends Component {
             $rutaRecipe = $this->recipe_medico->storeAs('recipes', $nombreSeguro, 'public');
         }
 
-        cita::create([
+        $cita = cita::create([
             'id_owner' => auth()->user()->id,
             'id_pet' => $this->id_pet,
             'id_veterinary' => $this->id_veterinary,
@@ -63,7 +63,7 @@ new class extends Component {
         ]);
         Mail::to($cita->veterinary->correo)->send(new alertaCita($cita));
         $this->reset(['id_pet', 'id_veterinary', 'fecha', 'motivo', 'hora_entrada', 'hora_salida', 'recipe_medico']);
-        $this->dispatch('cita-creada', message: 'La cita se ha creado exitosamente.', type: 'success');
+        $this->dispatch('alert', message: 'Cita creada exitosamente', type: 'success');
     }
 };
 ?>
@@ -77,7 +77,7 @@ new class extends Component {
             <x-mensaje-instruc color="emerald"
                 mensaje="Si sale un error de que ya hay citas agendadas en esa fecha, es porque se alcanzo el maximo de citas por dia"></x-mensaje-instruc>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" x-data="{ entrada: @entangle('hora_entrada') }">
             <div class="md:col-span-2">
                 <label for="pet_id" class="block text-sm font-semibold text-gray-700 mb-2">Mascota</label>
                 <div x-data="{ open: false, selectedName: 'Seleccione una opción', selectedId: @entangle('id_pet') }" class="relative" @click.outside="open = false">
@@ -184,7 +184,7 @@ new class extends Component {
             <div>
                 <label for="fecha" class="block text-sm font-semibold text-gray-700 mb-2">Fecha deseada</label>
                 <input wire:model="fecha" type="date" name="fecha" id="fecha" required autocomplete="off"
-                    min="{{ date('Y-m-d') }}"
+                    min="{{ date('Y-m-d') }}" onclick="this.showPicker()"
                     class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all cursor-pointer
                     @error('fecha') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
                     @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
@@ -194,7 +194,8 @@ new class extends Component {
             </div>
 
             <div>
-                <label for="motivo" class="block text-sm font-semibold text-gray-700 mb-2">Motivo de Consulta</label>
+                <label for="motivo" class="block text-sm font-semibold text-gray-700 mb-2">Motivo de
+                    Consulta</label>
                 <input wire:model="motivo" type="text" name="motivo" id="motivo" required autocomplete="off"
                     placeholder="Ej. Vacunación, Malestar..."
                     class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all
@@ -206,14 +207,34 @@ new class extends Component {
             </div>
 
             <div>
-                <label for="hora_entrada" class="block text-sm font-semibold text-gray-700 mb-2">Hora de
-                    Entrada</label>
-                <input wire:model="hora_entrada" type="time" name="hora_entrada" id="hora_entrada" required
-                    step="900" min="06:00" max="18:00" @blur="validateTime($el)"
-                    @change="validateTime($el)"
-                    class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all cursor-pointer
-                    @error('hora_entrada') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
-                    @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
+                <label for="hora_entrada" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Hora de Entrada
+                </label>
+                <div class="relative">
+                    <select wire:model="hora_entrada" name="hora_entrada" id="hora_entrada" required
+                        class="w-full appearance-none rounded-lg border bg-white px-4 py-2.5 text-gray-700 outline-none transition-all cursor-pointer
+                        @error('hora_entrada') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                        @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
+                        <option value="" disabled selected>Selecciona una hora...</option>
+
+                        @php
+                            $start = strtotime('06:00');
+                            $end = strtotime('18:00');
+                            $step = 1800;
+                        @endphp
+
+                        @for ($i = $start; $i <= $end; $i += $step)
+                            <option value="{{ date('H:i', $i) }}">
+                                {{ date('h:i A', $i) }} </option>
+                        @endfor
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </div>
+                </div>
                 @error('hora_entrada')
                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                 @enderror
@@ -222,12 +243,32 @@ new class extends Component {
             <div>
                 <label for="hora_salida" class="block text-sm font-semibold text-gray-700 mb-2">Hora de Salida
                     (Estimada)</label>
-                <input wire:model="hora_salida" type="time" name="hora_salida" id="hora_salida" required
-                    step="900" min="06:00" max="18:00" @blur="validateTime($el)"
-                    @change="validateTime($el)"
-                    class="w-full rounded-lg border px-4 py-2.5 text-gray-700 outline-none transition-all cursor-pointer
-                    @error('hora_salida') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
-                    @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
+                <div class="relative">
+                    <select wire:model="hora_salida" name="hora_salida" id="hora_salida" required
+                        class="w-full appearance-none rounded-lg border bg-white px-4 py-2.5 text-gray-700 outline-none transition-all cursor-pointer
+                        @error('hora_salida') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
+                        @else border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 @enderror">
+                        <option value="" disabled selected>Selecciona una hora...</option>
+
+                        @php
+                            $start = strtotime('06:00');
+                            $end = strtotime('18:00');
+                            $step = 1800;
+                        @endphp
+
+                        @for ($i = $start; $i <= $end; $i += $step)
+                            <option value="{{ date('H:i', $i) }}"
+                                x-bind:disabled="'{{ date('H:i', $i) }}' <= entrada">
+                                {{ date('h:i A', $i) }} </option>
+                        @endfor
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </div>
+                </div>
                 @error('hora_salida')
                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                 @enderror

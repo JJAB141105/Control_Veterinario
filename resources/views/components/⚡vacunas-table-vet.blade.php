@@ -13,9 +13,18 @@ new class extends Component {
     public $dosisF = '';
     public $categoryF = '';
 
-    public function updatedSearch() { $this->resetPage(); }
-    public function updatedDosisF() { $this->resetPage(); }
-    public function updatedCategoryF() { $this->resetPage(); }
+    public function updatedSearch()
+    {
+        $this->resetPage();
+    }
+    public function updatedDosisF()
+    {
+        $this->resetPage();
+    }
+    public function updatedCategoryF()
+    {
+        $this->resetPage();
+    }
 
     public function with()
     {
@@ -30,7 +39,7 @@ new class extends Component {
                 $query->where('category_id', $this->categoryF);
             })
             ->latest()
-            ->paginate(6); // 
+            ->paginate(6); //
 
         return [
             'vacuna' => $vacunas,
@@ -45,7 +54,7 @@ new class extends Component {
 };
 ?>
 
-<div class="border-4 border-violet-100 hover:border-violet-300 transition ease-in-out duration-300 shadow-xl shadow-violet-100 rounded-xl p-1 h-full w-full overflow-x-auto resize-none">
+<div>
 
     @include('partials.Vacuna.VacunaFilter')
 
@@ -54,7 +63,7 @@ new class extends Component {
             Vacunas
         </x-mensaje-defoult>
     @else
-        <div class="mt-4 overflow-x-auto rounded-xl border-3 border-violet-300 shadow-sm shadow-violet-100">
+        <div class="mt-3 overflow-x-auto rounded-xl border-3 border-violet-300 shadow-sm shadow-violet-100">
             <table class="w-full text-center">
                 <thead class="bg-violet-900 text-white">
                     <tr>
@@ -62,7 +71,7 @@ new class extends Component {
                         <th class="py-3 px-4 hidden md:table-cell">Categoria</th>
                         <th class="py-3 px-4">Dosis</th>
                         <th class="py-3 px-4 hidden md:table-cell">Fecha</th>
-                        <th class="py-3 px-4">Estado</th> 
+                        <th class="py-3 px-4">Estado</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-violet-100">
@@ -84,7 +93,8 @@ new class extends Component {
                                 @if ($item->dosis == 0)
                                     <span class="text-red-500 font-bold text-sm">Agotado</span>
                                 @else
-                                    <span class="bg-violet-100 text-violet-700 px-2 py-1 rounded-md font-mono font-bold">
+                                    <span
+                                        class="bg-violet-100 text-violet-700 px-2 py-1 rounded-md font-mono font-bold">
                                         {{ $item->dosis }}
                                     </span>
                                 @endif
@@ -95,13 +105,15 @@ new class extends Component {
                             </td>
 
                             <td class="py-3 px-4">
-                            
+
                                 @if ($item->dosis > 0)
-                                    <span class="bg-emerald-100 text-emerald-700 py-1 px-3 rounded-full text-xs font-bold border border-emerald-200">
+                                    <span
+                                        class="bg-emerald-100 text-emerald-700 py-1 px-3 rounded-full text-xs font-bold border border-emerald-200">
                                         Disponible
                                     </span>
                                 @else
-                                    <span class="bg-red-100 text-red-700 py-1 px-3 rounded-full text-xs font-bold border border-red-200">
+                                    <span
+                                        class="bg-red-100 text-red-700 py-1 px-3 rounded-full text-xs font-bold border border-red-200">
                                         No disponible
                                     </span>
                                 @endif

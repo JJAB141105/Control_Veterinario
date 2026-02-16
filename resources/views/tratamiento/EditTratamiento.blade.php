@@ -44,7 +44,7 @@
                         <x-lable-text label="Fecha de Inicio" for="fecha_inicio" id="fecha_inicio" class="red"
                             type="date" name="fecha_inicio"
                             value="{{ old('fecha_inicio', $tratamiento->fecha_inicio) }}" required
-                            min="{{ date('Y-m-d') }}" />
+                            min="{{ $tratamiento->fecha_inicio < date('Y-m-d') ? $tratamiento->fecha_inicio : date('Y-m-d') }}" />
                     </div>
 
                     <div>

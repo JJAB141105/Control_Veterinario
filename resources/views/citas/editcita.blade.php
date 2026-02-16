@@ -72,16 +72,57 @@
                             value="{{ $cita->fecha }}" required class="teal" min="{{ date('Y-m-d') }}" />
                     </div>
 
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-2 gap-4" x-data="{ entrada: '{{ $cita->hora_entrada }}' }">
                         <div>
-                            <x-lable-text label="Entrada" for="hora_entrada" name="hora_entrada" type="time"
-                                id="hora_entrada" value="{{ $cita->hora_entrada }}" required class="teal"
-                                step="900" min="06:00" max="18:00" />
+                            <label for="hora_entrada"
+                                class="block text-sm font-semibold text-gray-700 mb-2">Entrada</label>
+                            <div class="relative">
+                                <select name="hora_entrada" id="hora_entrada" required x-model="entrada"
+                                    class="w-full appearance-none rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-teal-600 focus:ring-2 focus:ring-teal-200 outline-none transition-all bg-white">
+                                    <option value="" disabled>Selecciona una hora...</option>
+                                    @php
+                                        $start = strtotime('06:00');
+                                        $end = strtotime('18:00');
+                                        $step = 1800;
+                                    @endphp
+                                    @for ($i = $start; $i <= $end; $i += $step)
+                                        <option value="{{ date('H:i:s', $i) }}">
+                                            {{ date('h:i A', $i) }}
+                                        </option>
+                                    @endfor
+                                </select>
+                                <div
+                                    class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </div>
+                            </div>
                         </div>
                         <div>
-                            <x-lable-text label="Salida" for="hora_salida" name="hora_salida" type="time"
-                                id="hora_salida" value="{{ $cita->hora_salida }}" required class="teal"
-                                step="900" min="06:00" max="18:00" />
+                            <label for="hora_salida"
+                                class="block text-sm font-semibold text-gray-700 mb-2">Salida</label>
+                            <div class="relative">
+                                <select name="hora_salida" id="hora_salida" required
+                                    class="w-full appearance-none rounded-lg border border-gray-300 px-4 py-2.5 text-gray-700 focus:border-teal-600 focus:ring-2 focus:ring-teal-200 outline-none transition-all bg-white">
+                                    <option value="" disabled>Selecciona una hora...</option>
+                                    @for ($i = $start; $i <= $end; $i += $step)
+                                        <option value="{{ date('H:i:s', $i) }}"
+                                            x-bind:disabled="'{{ date('H:i:s', $i) }}' <= entrada"
+                                            {{ $cita->hora_salida == date('H:i:s', $i) ? 'selected' : '' }}>
+                                            {{ date('h:i A', $i) }}
+                                        </option>
+                                    @endfor
+                                </select>
+                                <div
+                                    class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </div>
+                            </div>
                         </div>
                     </div>
 

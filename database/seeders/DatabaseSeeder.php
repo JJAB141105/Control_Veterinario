@@ -8,6 +8,7 @@ use Illuminate\Database\Seeder;
 use Database\Seeders\UserAdmin;
 use Database\Seeders\SpeciesSeeder;
 use Database\Seeders\SpecialtySeeder;
+use Database\Seeders\QSLSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,9 +17,10 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             TuitionSeeder::class,
-            SpeciesSeeder::class,
             SpecialtySeeder::class,
+            SpeciesSeeder::class,
             UserAdmin::class,
+            QSLSeeder::class,
         ]);
 
         User::factory()->create([

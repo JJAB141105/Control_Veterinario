@@ -37,44 +37,39 @@ class AdminCitas extends Controller
         return view('citas.editcita', compact('cita', 'veterinarios'));
     }
 
-    public function updateCita(Request $request, $cita)
+    public function updateCita(Request $request, $id)
     {
         $validator = Validator::make($request->all(), [
             'id_pet' => 'required',
             'id_veterinary' => 'required',
             'fecha' => 'required',
-            'hora_entrada' => 'required',
-            'hora_salida' => 'required',
             'motivo' => 'required',
-            'estado' => 'required',
-            'recipe_medico' => 'required',
+            'recipe_medico' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'hora_entrada' => 'required',
+            'hora_salida' => 'required|after:hora_entrada',
         ]);
+
         if ($validator->fails()) {
-            return redirect()->route('error')->with('error', 'Tal parece que hay errores en los datos ingresados');
+            return back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('error', 'Error de validación: ' . $validator->errors()->first());
         }
-        $cita = cita::find($cita);
+
+        $cita = cita::findOrFail($id);
         $cita->id_pet = $request->id_pet;
         $cita->id_veterinary = $request->id_veterinary;
         $cita->fecha = $request->fecha;
         $cita->hora_entrada = $request->hora_entrada;
         $cita->hora_salida = $request->hora_salida;
         $cita->motivo = $request->motivo;
-        $cita->estado = $request->estado;
-        if ($cita->estado != $request->estado) {
-            $cita->estado = $request->estado;
-            Mail::to($cita->pet->owner->correo)->send(new editCita($cita));
-        } else {
-            $cita->estado = $request->estado;
-        }
         if ($request->hasFile('recipe_medico')) {
-            $archivo = $request->file('recipe_medico');
-            $nombreOriginal = $archivo->getClientOriginalName();
-            $nombreUnico = time() . '_' . $nombreOriginal;
-            $rutaArchivo = $archivo->storeAs('recipes', $nombreUnico, 'public');
+            $rutaArchivo = $request->file('recipe_medico')->store('recipes', 'public');
             $cita->recipe_medico = $rutaArchivo;
         }
+
         $cita->save();
-        return redirect()->route('citas');
+        return redirect()->route('citas.citasmore', $cita->id)->with('success', 'Cita actualizada correctamente');
     }
 
     public function destroyCita($cita)

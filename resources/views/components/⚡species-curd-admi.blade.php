@@ -42,11 +42,7 @@ new class extends Component {
         ]);
 
         $this->reset(['nombre']);
-        $this->dispatch('swal:modal', [
-            'type' => 'success',
-            'title' => 'Especie Creada',
-            'text' => 'La especie se ha guardado correctamente.',
-        ]);
+        $this->dispatch('alert', message: 'Especie creada correctamente', type: 'success');
     }
 
     public function delete($id)
@@ -54,11 +50,7 @@ new class extends Component {
         $species = Species::find($id);
         if ($species) {
             $species->delete();
-            $this->dispatch('swal:modal', [
-                'type' => 'success',
-                'title' => 'Especie Eliminada',
-                'text' => 'La especie ha sido eliminada.',
-            ]);
+            $this->dispatch('alert', message: 'Especie eliminada correctamente', type: 'success');
         }
     }
 
@@ -166,16 +158,3 @@ new class extends Component {
         </div>
     @endif
 </div>
-
-<script>
-    document.addEventListener('livewire:initialized', () => {
-        Livewire.on('swal:modal', (data) => {
-            Swal.fire({
-                title: data[0].title,
-                text: data[0].text,
-                icon: data[0].type,
-                confirmButtonColor: '#059669',
-            });
-        });
-    });
-</script>

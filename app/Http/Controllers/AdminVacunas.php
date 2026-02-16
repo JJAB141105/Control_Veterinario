@@ -46,7 +46,7 @@ class AdminVacunas extends Controller
         $vacuna->dosis = $request->dosis;
         $vacuna->fecha = $request->fecha;
         $vacuna->save();
-        return redirect()->route('vacuna');
+        return redirect()->route('vacuna')->with('success', 'Vacuna actualizada correctamente');
     }
     public function destroyVacuna($vacuna)
     {

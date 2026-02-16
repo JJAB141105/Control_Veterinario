@@ -54,8 +54,8 @@
                 text: "¡No podrás revertir esto!",
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#EF4444', // Red-500
-                cancelButtonColor: '#6B7280', // Gray-500
+                confirmButtonColor: '#EF4444',
+                cancelButtonColor: '#6B7280',
                 confirmButtonText: 'Sí, eliminarlo',
                 cancelButtonText: 'Cancelar'
             }).then((result) => {

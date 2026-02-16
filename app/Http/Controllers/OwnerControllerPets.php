@@ -88,7 +88,7 @@ class OwnerControllerPets extends Controller
         $pet->fecha_nacimiento = $request->fecha_nacimiento;
         $pet->owner_id = Auth::guard('owner')->user()->id;
         $pet->save();
-        return redirect()->route('owner.pet');
+        return redirect()->route('owner.pet')->with('success', 'Mascota actualizada correctamente');
     }
     public function deletePet($pet)
     {

@@ -76,8 +76,14 @@ class TratamientoObserver
     public function deleted(Tratamiento $tratamiento): void
     {
         if ($tratamiento->estado == 'En proceso') {
-            $vacuna = vacuna::find($tratamiento->vacuna_id);
-            $vacuna->increment('dosis');
+            if ($tratamiento->vacuna_id) {
+                $vacuna = vacuna::find($tratamiento->vacuna_id);
+                $vacuna->increment('dosis');
+            } else {
+                $cita = Cita::find($tratamiento->id_cita);
+                $cita->estado = 'Cancelada';
+                $cita->save();
+            }
         }
     }
 

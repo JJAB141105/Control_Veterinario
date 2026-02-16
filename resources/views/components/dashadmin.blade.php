@@ -30,7 +30,7 @@
     <title>{{ $title ?? 'Panel de Control' }}</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('all.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -75,10 +75,10 @@
                 @if (Auth::guard('web')->check())
                     <a href="{{ route('admin') }}"
                         class="flex items-center space-x-3 py-2.5 px-4 text-sm font-medium rounded-lg transition-all duration-200 
-                    {{ request()->routeIs('admin')
+                    {{ request()->routeIs('admin') || request()->routeIs('veterinary')
                         ? 'bg-gray-800 text-white border-l-4 border-emerald-400'
                         : 'text-gray-400 hover:bg-gray-800 hover:text-white border-l-4 border-transparent' }}">
-                        <svg class="w-5 h-5 flex-shrink-0 {{ request()->routeIs('admin') ? 'text-emerald-400' : 'text-gray-500 group-hover:text-emerald-400' }}"
+                        <svg class="w-5 h-5 flex-shrink-0 {{ request()->routeIs('admin') || request()->routeIs('admin.*') || request()->routeIs('veterinary') ? 'text-emerald-400' : 'text-gray-500 group-hover:text-emerald-400' }}"
                             fill="currentColor" viewBox="0 0 24 24">
                             <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
                         </svg>
@@ -137,8 +137,6 @@
                         <span>Citas</span>
 
                     </a>
-
-                    {{-- SECCIÓN VETERINARIO --}}
                 @elseif (Auth::guard('veterinary')->check())
                     <a href="{{ route('veterinary.home') }}"
                         class="flex items-center space-x-3 py-2.5 px-4 text-sm font-medium rounded-lg transition-all duration-200 
@@ -232,18 +230,13 @@
                     <div class="h-6 w-px bg-gray-300 hidden sm:block"></div>
 
                     @php
-                        $userName = 'Invitado';
-
+                        $userName = 'Usuario';
                         if (Auth::guard('web')->check()) {
-                            $userName = Auth::user()->name;
+                            $userName = Auth::guard('web')->user()->name;
                         } elseif (Auth::guard('veterinary')->check()) {
-                            $userName =
-                                Auth::guard('veterinary')->user()->name ?? Auth::guard('veterinary')->user()->name;
-                        } elseif (Auth::guard('owner')->check()) {
-                            $userName = Auth::guard('owner')->user()->name ?? Auth::guard('owner')->user()->name;
+                            $userName = Auth::guard('veterinary')->user()->nombre;
                         }
-
-                        $userInitial = substr($userName, 0, 1);
+                        $userInitial = strtoupper(substr($userName, 0, 1));
                     @endphp
 
                     <div class="relative" x-data="{ profileOpen: false }">
@@ -304,6 +297,61 @@
         </div>
     </div>
 
+    <script>
+        document.addEventListener('livewire:initialized', () => {
+            Livewire.on('alert', (event) => {
+                const Toast = Swal.mixin({
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true,
+                    didOpen: (toast) => {
+                        toast.addEventListener('mouseenter', Swal.stopTimer)
+                        toast.addEventListener('mouseleave', Swal.resumeTimer)
+                    },
+                    customClass: {
+                        popup: 'colored-toast rounded-xl shadow-lg border border-gray-100'
+                    }
+                });
+
+                Toast.fire({
+                    icon: event.type,
+                    title: event.message
+                });
+            });
+        });
+
+        @if (session('success'))
+            const Toast = Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                    toast.addEventListener('mouseenter', Swal.stopTimer)
+                    toast.addEventListener('mouseleave', Swal.resumeTimer)
+                },
+                customClass: {
+                    popup: 'colored-toast rounded-xl shadow-lg border border-gray-100'
+                }
+            });
+
+            Toast.fire({
+                icon: 'success',
+                title: '{{ session('success') }}'
+            });
+        @endif
+
+        @if (session('error'))
+            Swal.fire({
+                icon: 'error',
+                title: '{{ session('error') }}',
+                text: 'Verifique los datos e intente nuevamente',
+            });
+        @endif
+    </script>
 </body>
 
 </html>

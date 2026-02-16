@@ -3,6 +3,8 @@
 use Livewire\Component;
 use App\Models\Tratamiento;
 use Livewire\WithPagination;
+
+use Livewire\Attributes\On;
 use Illuminate\Support\Facades\Auth;
 
 new class extends Component {
@@ -17,7 +19,24 @@ new class extends Component {
     {
         $this->resetPage();
     }
+    #[On('tratamiento-creado')]
+    public function refreshTable()
+    {
+        $this->resetPage();
+    }
 
+    #[On('delete-tratamiento')]
+    public function delete($id)
+    {
+        $tratamiento = Tratamiento::find($id);
+        if ($tratamiento) {
+            $tratamiento->delete();
+            $this->dispatch('tratamiento-deleted');
+        } else {
+            // Opcional: Avisar si no se encontró
+            $this->dispatch('alert', message: 'Tratamiento no encontrado', type: 'error');
+        }
+    }
     public function with()
     {
         $vetId = auth()->guard('veterinary')->id();
@@ -132,6 +151,14 @@ new class extends Component {
                                 @else
                                     <x-btn-edti-delt :edit-route="route('veterinary.tratamientos.edit', $t->id)" />
                                 @endif
+                                <button type="button" onclick="confirmDelete('{{ $t->id }}')"
+                                    class="text-gray-500 hover:text-red-600 hover:bg-red-50 p-2 rounded-full transition">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                        </path>
+                                    </svg>
+                                </button>
 
                             </td>
                         </tr>

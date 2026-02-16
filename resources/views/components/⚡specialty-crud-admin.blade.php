@@ -45,11 +45,7 @@ new class extends Component {
         ]);
 
         $this->reset(['name', 'description']);
-        $this->dispatch('swal:modal', [
-            'type' => 'success',
-            'title' => 'Especialidad Creada',
-            'text' => 'La especialidad se ha guardado correctamente.',
-        ]);
+        $this->dispatch('alert', message: 'Especialidad creada correctamente', type: 'success');
     }
 
     public function delete($id)
@@ -57,11 +53,7 @@ new class extends Component {
         $specialty = Specialty::find($id);
         if ($specialty) {
             $specialty->delete();
-            $this->dispatch('swal:modal', [
-                'type' => 'success',
-                'title' => 'Especialidad Eliminada',
-                'text' => 'La especialidad ha sido eliminada.',
-            ]);
+            $this->dispatch('alert', message: 'Especialidad eliminada correctamente', type: 'success');
         }
     }
 

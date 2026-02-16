@@ -5,9 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\pet;
 use App\Models\vacuna;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Species extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'nombre',
     ];

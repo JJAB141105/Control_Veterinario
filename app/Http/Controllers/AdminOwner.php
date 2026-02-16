@@ -67,7 +67,7 @@ class AdminOwner extends Controller
             $owner->password = $owner->password;
         }
         $owner->save();
-        return redirect()->route('user');
+        return redirect()->route('user')->with('success', 'Dueño actualizado correctamente');
     }
     public function deleteOwner($owner)
     {
@@ -100,6 +100,6 @@ class AdminOwner extends Controller
         $owner->save();
 
         Mail::to($owner->correo)->send(new BienvenidaOwner($owner, $request->password));
-        return redirect()->route('user');
+        return redirect()->route('user')->with('success', 'Dueño creado correctamente');
     }
 }

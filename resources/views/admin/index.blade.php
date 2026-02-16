@@ -145,7 +145,7 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: true,
-                aspectRatio: 2,
+                aspectRatio: 3.4,
                 plugins: {
                     legend: {
                         display: false

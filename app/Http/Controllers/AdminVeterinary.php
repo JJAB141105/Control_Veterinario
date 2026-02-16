@@ -74,7 +74,7 @@ class AdminVeterinary extends Controller
         $veterinary->MPPS = $request->MPPS;
         $veterinary->especialidad_id = $request->especialidad_id;
         $veterinary->save();
-        return redirect()->route('user');
+        return redirect()->route('user')->with('success', 'Veterinario actualizado correctamente');
     }
     public function deleteVeterinary($veterinary)
     {
@@ -109,7 +109,7 @@ class AdminVeterinary extends Controller
         $veterinary->especialidad_id = $request->especialidad_id;
         $veterinary->save();
         Mail::to($veterinary->correo)->send(new BienvenidaVeterinary($veterinary, $request->password));
-        return redirect()->route('user');
+        return redirect()->route('user')->with('success', 'Veterinario creado correctamente');
     }
     public function exportarExcelVeterinary()
     {

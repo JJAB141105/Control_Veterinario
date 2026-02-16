@@ -38,7 +38,7 @@ new class extends Component {
             'descripcion' => 'required|string|regex:/^[a-zA-Z\s]+$/',
         ]);
 
-        Tratamiento::create([
+        $tratamiento = Tratamiento::create([
             'id_cita' => $this->id_cita,
             'enfermedad' => $this->enfermedad,
             'fecha_inicio' => $this->fecha_inicio,
@@ -118,10 +118,6 @@ new class extends Component {
                                                 </svg>
                                             </span>
                                         </div>
-                                    @else
-                                        <div class="px-4 py-3 text-gray-400 italic text-center">No hay citas
-                                            registradas
-                                        </div>
                                     @endif
                                 @empty
                                     <div class="px-4 py-3 text-gray-400 italic text-center">No hay citas
@@ -153,7 +149,8 @@ new class extends Component {
                     <label for="fecha_inicio" class="block text-sm font-semibold text-gray-700 mb-2">Fecha de
                         Inicio</label>
                     <input type="date" wire:model="fecha_inicio" id="fecha_inicio" min="{{ date('Y-m-d') }}"
-                        class="w-full rounded-lg border pl-4 pr-4 py-2.5 text-gray-700 outline-none transition-all
+                        onclick="this.showPicker()"
+                        class="w-full rounded-lg border pl-4 pr-4 py-2.5 text-gray-700 outline-none transition-all cursor-pointer
                         @error('fecha_inicio') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
                         @else border-gray-300 focus:border-red-500 focus:ring-2 focus:ring-red-200 @enderror">
                     @error('fecha_inicio')
@@ -164,8 +161,8 @@ new class extends Component {
                 <div>
                     <label for="fecha_fin" class="block text-sm font-semibold text-gray-700 mb-2">Fecha de
                         Finalización</label>
-                    <input type="date" wire:model="fecha_fin" id="fecha_fin"
-                        class="w-full rounded-lg border pl-4 pr-4 py-2.5 text-gray-700 outline-none transition-all
+                    <input type="date" wire:model="fecha_fin" id="fecha_fin" onclick="this.showPicker()"
+                        class="w-full rounded-lg border pl-4 pr-4 py-2.5 text-gray-700 outline-none transition-all cursor-pointer
                         @error('fecha_fin') border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 
                         @else border-gray-300 focus:border-red-500 focus:ring-2 focus:ring-red-200 @enderror">
                     @error('fecha_fin')
